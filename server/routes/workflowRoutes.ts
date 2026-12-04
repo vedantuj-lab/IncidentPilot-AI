@@ -597,6 +597,9 @@ workflowRouter.post(
     }
     const incident = store.getIncidentById(proposal.incidentId);
     if (!incident) return res.status(404).json({ error: 'Incident not found.' });
+    if (proposal.approvalStatus !== 'approved') {
+      return res.status(400).json({ error: 'Remediation proposal must be approved before executing tests.' });
+    }
 
     const policy = store.getSafetyPolicy();
     try {

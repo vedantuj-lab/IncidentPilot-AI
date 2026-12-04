@@ -430,7 +430,7 @@ coreRouter.post('/projects/:projectId/deployments', requirePermission('services:
     return res.status(400).json({ error: 'Service and deployment version are required.' });
   }
   const svc = store.getServiceById(serviceId);
-  if (!svc || svc.projectId !== projectId) {
+  if (!svc || (svc.projectId !== projectId && svc.projectId.toLowerCase() !== projectId.toLowerCase())) {
     return res.status(400).json({ error: 'Selected service does not belong to this project.' });
   }
   const normalizedStatus: 'succeeded' | 'rolled_back' | 'failed' =
