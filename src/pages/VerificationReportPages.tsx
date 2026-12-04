@@ -244,8 +244,8 @@ export const IncidentReportPage: React.FC<{ incidentId: string }> = ({ incidentI
         </div>
 
         <div className="pt-4 border-t border-slate-100">
-          <h2 className="text-sm font-semibold text-slate-900">2. Root-Cause Hypotheses ({report.hypotheses.length})</h2>
-          {report.hypotheses.map((h) => (
+          <h2 className="text-sm font-semibold text-slate-900">2. Root-Cause Hypotheses ({(report.hypotheses || []).length})</h2>
+          {(report.hypotheses || []).map((h) => (
             <div key={h.hypothesisId} className="mt-2 p-3 bg-slate-50 rounded border border-slate-200">
               <div className="font-semibold text-slate-900">#{h.rank} {h.title} ({h.confidenceLevel})</div>
               <div className="mt-1 text-slate-700">{h.explanation}</div>
@@ -256,7 +256,7 @@ export const IncidentReportPage: React.FC<{ incidentId: string }> = ({ incidentI
         <div className="pt-4 border-t border-slate-100">
           <h2 className="text-sm font-semibold text-slate-900">3. Reproduction & Remediation</h2>
           <p className="mt-1 text-slate-700">
-            Reproduction runs: {report.reproductions.length} · Remediation proposals: {report.remediations.length} · Tests executed: {report.testRuns.length}
+            Reproduction runs: {(report.reproductions || []).length} · Remediation proposals: {(report.remediations || []).length} · Tests executed: {(report.testRuns || []).length}
           </p>
         </div>
 
@@ -266,7 +266,7 @@ export const IncidentReportPage: React.FC<{ incidentId: string }> = ({ incidentI
             {report.verification ? report.verification.summary : 'Recovery verification has not yet run.'}
           </p>
           <ul className="mt-2 list-disc list-inside text-slate-600">
-            {report.remainingRisks.map((r, i) => <li key={i}>{r}</li>)}
+            {(report.remainingRisks || []).map((r, i) => <li key={i}>{r}</li>)}
           </ul>
         </div>
       </div>

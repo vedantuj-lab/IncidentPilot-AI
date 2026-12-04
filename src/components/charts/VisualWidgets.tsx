@@ -90,8 +90,9 @@ export const DonutChart: React.FC<{
   segments: DonutSegment[];
   centerLabel?: string;
   centerValue?: string | number;
-}> = ({ title, subtitle, segments, centerLabel, centerValue }) => {
-  const total = segments.reduce((sum, s) => sum + s.value, 0);
+}> = ({ title, subtitle, segments = [], centerLabel, centerValue }) => {
+  const safeSegments = segments || [];
+  const total = safeSegments.reduce((sum, s) => sum + s.value, 0);
   const radius = 50;
   const circumference = 2 * Math.PI * radius;
   let cumulative = 0;
@@ -180,8 +181,9 @@ export const HorizontalBarChart: React.FC<{
   subtitle?: string;
   items: BarItem[];
   unit?: string;
-}> = ({ title, subtitle, items, unit = '' }) => {
-  const maxVal = Math.max(...items.map((i) => i.max ?? i.value), 1);
+}> = ({ title, subtitle, items = [], unit = '' }) => {
+  const safeItems = items || [];
+  const maxVal = Math.max(...safeItems.map((i) => i.max ?? i.value), 1);
 
   return (
     <div className="bg-white border border-slate-200 rounded-lg p-5">
@@ -233,21 +235,22 @@ export const TrendLineChart: React.FC<{
   strokeColor?: string;
   unit?: string;
   heightPx?: number;
-}> = ({ title, subtitle, points, strokeColor = '#4f46e5', unit = '', heightPx = 150 }) => {
+}> = ({ title, subtitle, points = [], strokeColor = '#4f46e5', unit = '', heightPx = 150 }) => {
+  const safePoints = points || [];
   const width = 540;
   const height = heightPx;
   const padX = 36;
   const padY = 18;
-  const values = points.map((p) => p.value);
+  const values = safePoints.map((p) => p.value);
   const maxVal = Math.max(...values, 1);
   const minVal = Math.min(...values, 0);
   const range = Math.max(maxVal - minVal, 1);
 
-  const coords = points.map((pt, idx) => {
+  const coords = safePoints.map((pt, idx) => {
     const x =
-      points.length === 1
+      safePoints.length === 1
         ? width / 2
-        : padX + (idx / (points.length - 1)) * (width - padX * 2);
+        : padX + (idx / (safePoints.length - 1)) * (width - padX * 2);
     const y = height - padY - ((pt.value - minVal) / range) * (height - padY * 2);
     return { x, y, pt };
   });

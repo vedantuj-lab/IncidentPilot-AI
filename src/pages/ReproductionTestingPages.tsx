@@ -228,13 +228,19 @@ export const RemediationPatchPage: React.FC<{
 
   const load = async () => {
     if (!targetIncidentId) return;
-    const [hypRes, remRes] = await Promise.all([
-      apiRequest<{ hypotheses: Hypothesis[] }>(`/api/incidents/${targetIncidentId}/hypotheses`),
-      apiRequest<{ proposals: RemediationProposal[] }>(`/api/incidents/${targetIncidentId}/remediation`),
-    ]);
-    setHypotheses(hypRes.hypotheses);
-    setProposals(remRes.proposals);
-    if (hypRes.hypotheses[0]) setSelectedHypId(hypRes.hypotheses[0].hypothesisId);
+    try {
+      const [hypRes, remRes] = await Promise.all([
+        apiRequest<{ hypotheses: Hypothesis[] }>(`/api/incidents/${targetIncidentId}/hypotheses`),
+        apiRequest<{ proposals: RemediationProposal[] }>(`/api/incidents/${targetIncidentId}/remediation`),
+      ]);
+      const hyps = hypRes?.hypotheses || [];
+      const props = remRes?.proposals || [];
+      setHypotheses(hyps);
+      setProposals(props);
+      if (hyps[0]) setSelectedHypId(hyps[0].hypothesisId);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to load remediation state.');
+    }
   };
 
   useEffect(() => {
@@ -452,19 +458,24 @@ export const TestingResultsPage: React.FC<{
 
   const load = async () => {
     if (!targetIncidentId) return;
-    const remRes = await apiRequest<{ proposals: RemediationProposal[] }>(
-      `/api/incidents/${targetIncidentId}/remediation`
-    );
-    setProposals(remRes.proposals);
-    if (remRes.proposals.length > 0) {
-      const allRuns = await Promise.all(
-        remRes.proposals.map((p) =>
-          apiRequest<{ testRuns: TestRun[] }>(`/api/remediation/${p.remediationId}/tests`)
-        )
+    try {
+      const remRes = await apiRequest<{ proposals: RemediationProposal[] }>(
+        `/api/incidents/${targetIncidentId}/remediation`
       );
-      setTestRuns(allRuns.flatMap((r) => r.testRuns));
-    } else {
-      setTestRuns([]);
+      const props = remRes?.proposals || [];
+      setProposals(props);
+      if (props.length > 0) {
+        const allRuns = await Promise.all(
+          props.map((p) =>
+            apiRequest<{ testRuns: TestRun[] }>(`/api/remediation/${p.remediationId}/tests`).catch(() => ({ testRuns: [] }))
+          )
+        );
+        setTestRuns(allRuns.flatMap((r) => r?.testRuns || []));
+      } else {
+        setTestRuns([]);
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to load test suite.');
     }
   };
 

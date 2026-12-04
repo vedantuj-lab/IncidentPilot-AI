@@ -172,8 +172,9 @@ export const EngineerPortalPages: React.FC<{
       ]);
       setEngData(wsRes);
       setInfra(infraRes);
-      if (!depServiceId && infraRes.services.length > 0) {
-        setDepServiceId(infraRes.services[0].serviceId);
+      const svcList = infraRes?.services || [];
+      if (!depServiceId && svcList.length > 0) {
+        setDepServiceId(svcList[0].serviceId);
       }
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Failed to load engineer workbench.');

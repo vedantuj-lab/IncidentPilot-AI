@@ -45,8 +45,9 @@ export const IncidentsPage: React.FC<{
   const [compareIds, setCompareIds] = useState<string[]>([]);
 
   useEffect(() => {
-    if (!serviceId && services.length > 0) {
-      setServiceId(services[0].serviceId);
+    const svcList = services || [];
+    if (!serviceId && svcList.length > 0) {
+      setServiceId(svcList[0].serviceId);
     }
   }, [services, serviceId]);
 

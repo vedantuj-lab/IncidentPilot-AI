@@ -97,15 +97,17 @@ export const ManagerPortalPages: React.FC<{
     try {
       const res = await apiRequest<ManagerAnalyticsResponse>('/api/manager/analytics');
       setAnalytics(res);
-      const inc104 = res.incidents.find((i) => i.incidentId === 'INC-104');
-      if (!assignIncidentId && res.incidents.length > 0) {
-        setAssignIncidentId(inc104?.incidentId || res.incidents[0].incidentId);
+      const incList = res?.incidents || [];
+      const teamList = res?.teamWorkload || [];
+      const inc104 = incList.find((i) => i.incidentId === 'INC-104');
+      if (!assignIncidentId && incList.length > 0) {
+        setAssignIncidentId(inc104?.incidentId || incList[0].incidentId);
       }
-      if (!quickTriageId && res.incidents.length > 0) {
-        setQuickTriageId(inc104?.incidentId || res.incidents[0].incidentId);
+      if (!quickTriageId && incList.length > 0) {
+        setQuickTriageId(inc104?.incidentId || incList[0].incidentId);
       }
-      if (!assignUserId && res.teamWorkload.length > 0) {
-        setAssignUserId(res.teamWorkload[0].userId);
+      if (!assignUserId && teamList.length > 0) {
+        setAssignUserId(teamList[0].userId);
       }
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Failed to load manager analytics.');

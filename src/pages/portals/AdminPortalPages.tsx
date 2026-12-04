@@ -223,15 +223,15 @@ export const AdminPortalPages: React.FC<{
           apiRequest<{ auditLogs: AuditLogEntry[] }>('/api/audit'),
         ]);
       setHealth(healthRes);
-      setUsers(usersRes.users);
-      setOrgs(orgsRes.organizations);
-      setRolePerms(permsRes.rolePermissions);
-      setSecurityEvents(secRes.securityEvents);
-      setAiConfig(aiRes.aiConfiguration);
-      setSafetyPolicy(settingsRes.safetyPolicy);
-      setBilling(billRes);
-      setAuditLogs(auditRes.auditLogs);
-      const engineers = usersRes.users.filter((u) => u.role === 'engineer');
+      setUsers(usersRes?.users || []);
+      setOrgs(orgsRes?.organizations || []);
+      setRolePerms(permsRes?.rolePermissions || {});
+      setSecurityEvents(secRes?.securityEvents || []);
+      setAiConfig(aiRes?.aiConfiguration || null);
+      setSafetyPolicy(settingsRes?.safetyPolicy || null);
+      setBilling(billRes || null);
+      setAuditLogs(auditRes?.auditLogs || []);
+      const engineers = (usersRes?.users || []).filter((u) => u.role === 'engineer');
       if (!selectedEngineerId && engineers.length > 0) {
         setSelectedEngineerId(engineers[0].userId);
       }
@@ -867,11 +867,11 @@ export const AdminPortalPages: React.FC<{
                     <div className="grid grid-cols-3 gap-2 text-xs pt-2 border-t border-slate-100 font-mono">
                       <div>
                         <span className="text-slate-500 block text-[10px]">Members</span>
-                        <span className="font-bold text-slate-900">{org.memberIds.length}</span>
+                        <span className="font-bold text-slate-900">{(org.memberIds || []).length}</span>
                       </div>
                       <div>
                         <span className="text-slate-500 block text-[10px]">Workspaces</span>
-                        <span className="font-bold text-slate-900">{org.workspaceIds.length}</span>
+                        <span className="font-bold text-slate-900">{(org.workspaceIds || []).length}</span>
                       </div>
                       <div>
                         <span className="text-slate-500 block text-[10px]">Storage</span>

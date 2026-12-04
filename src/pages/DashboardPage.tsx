@@ -71,7 +71,7 @@ export const DashboardPage: React.FC<{
     return () => {
       active = false;
     };
-  }, [activeProjectId, incidents.length]);
+  }, [activeProjectId, (incidents || []).length]);
 
   const filteredIncidents = useMemo(() => {
     return incidents.filter((inc) => {

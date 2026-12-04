@@ -270,7 +270,7 @@ export const ProfileTeamPage: React.FC = () => {
         </form>
 
         <div className="bg-white border border-slate-200 rounded-lg p-5 space-y-3 text-xs">
-          <h2 className="text-sm font-semibold text-slate-900">Active Project Team ({members.length})</h2>
+          <h2 className="text-sm font-semibold text-slate-900">Active Project Team ({(members || []).length})</h2>
           <div className="divide-y divide-slate-100">
             {members.map((m) => (
               <div key={m.userId} className="py-2 flex justify-between">
@@ -526,7 +526,7 @@ export const SettingsAdminPage: React.FC = () => {
       </div>
 
       {/* Administrator User & Role Management */}
-      {can('users:manage') && users.length > 0 && (
+      {can('users:manage') && (users || []).length > 0 && (
         <div className="bg-white border border-slate-200 rounded-lg overflow-x-auto">
           <div className="p-4 border-b border-slate-200">
             <h2 className="text-sm font-semibold text-slate-900">Platform User & Role Management</h2>

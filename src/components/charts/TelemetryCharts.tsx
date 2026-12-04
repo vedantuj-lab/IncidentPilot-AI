@@ -7,16 +7,17 @@ export const MetricSeriesChart: React.FC<{ series: MetricSeries }> = ({ series }
   const padX = 40;
   const padY = 20;
 
-  const values = series.points.map((p) => p.value);
+  const pts = series?.points || [];
+  const values = pts.map((p) => p.value);
   const maxVal = Math.max(...values, series.threshold * 1.15, 1);
   const minVal = Math.min(...values, 0);
   const range = Math.max(maxVal - minVal, 1);
 
-  const coords = series.points.map((pt, idx) => {
+  const coords = pts.map((pt, idx) => {
     const x =
-      series.points.length === 1
+      pts.length === 1
         ? width / 2
-        : padX + (idx / (series.points.length - 1)) * (width - padX * 2);
+        : padX + (idx / (pts.length - 1)) * (width - padX * 2);
     const y = height - padY - ((pt.value - minVal) / range) * (height - padY * 2);
     return { x, y, pt };
   });

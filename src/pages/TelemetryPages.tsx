@@ -279,7 +279,7 @@ export const MetricsExplorerPage: React.FC<{ incidentId: string }> = ({ incident
         </select>
       </div>
 
-      {visible.length === 0 ? (
+      {(visible || []).length === 0 ? (
         <div className="bg-white border border-slate-200 rounded-lg p-6 text-xs text-slate-600">
           No metric time-series recorded for this incident/filter. Connect Prometheus or select an incident with telemetry.
         </div>
@@ -303,16 +303,17 @@ export const TraceExplorerPage: React.FC<{ incidentId: string }> = ({ incidentId
     if (!activeProjectId) return;
     if (incidentId) {
       apiRequest<{ traces: TraceSpan[] }>(`/api/incidents/${incidentId}/evidence`)
-        .then((r) => setTraces(r.traces))
-        .catch(() => undefined);
+        .then((r) => setTraces(r?.traces || []))
+        .catch(() => setTraces([]));
     } else {
       apiRequest<{ traces: TraceSpan[] }>(`/api/projects/${activeProjectId}/telemetry`)
-        .then((r) => setTraces(r.traces))
-        .catch(() => undefined);
+        .then((r) => setTraces(r?.traces || []))
+        .catch(() => setTraces([]));
     }
   }, [activeProjectId, incidentId, syncVersion]);
 
-  const maxDuration = Math.max(...traces.map((t) => t.startTimeMs + t.durationMs), 1);
+  const safeTraces = traces || [];
+  const maxDuration = Math.max(...safeTraces.map((t) => (t.startTimeMs || 0) + (t.durationMs || 0)), 1);
 
   return (
     <div className="space-y-6">
@@ -323,7 +324,7 @@ export const TraceExplorerPage: React.FC<{ incidentId: string }> = ({ incidentId
         </p>
       </div>
 
-      {traces.length === 0 ? (
+      {safeTraces.length === 0 ? (
         <div className="bg-white border border-slate-200 rounded-lg p-6 text-xs text-slate-600">
           No distributed trace spans captured for this incident (telemetry instrumentation may be disabled).
         </div>

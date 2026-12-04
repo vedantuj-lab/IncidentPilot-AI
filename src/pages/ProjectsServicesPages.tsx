@@ -288,7 +288,7 @@ export const ProjectDetailPage: React.FC<{
         </form>
 
         <div className="bg-white border border-slate-200 rounded-lg p-5 space-y-4">
-          <h2 className="text-sm font-semibold text-slate-900">Team Members ({members.length})</h2>
+          <h2 className="text-sm font-semibold text-slate-900">Team Members ({(members || []).length})</h2>
           <div className="divide-y divide-slate-100 text-xs">
             {members.map((m) => (
               <div key={m.userId} className="py-2 flex items-center justify-between">
@@ -326,7 +326,7 @@ export const ProjectDetailPage: React.FC<{
             </form>
           )}
 
-          {invitations.length > 0 && (
+          {(invitations || []).length > 0 && (
             <div className="text-xs text-slate-600 pt-2">
               Pending invitations: {invitations.map((i) => `${i.email} (${i.role})`).join(', ')}
             </div>
@@ -335,7 +335,7 @@ export const ProjectDetailPage: React.FC<{
       </div>
 
       <div className="bg-white border border-slate-200 rounded-lg p-5">
-        <h2 className="text-sm font-semibold text-slate-900 mb-3">Project Incidents ({incidents.length})</h2>
+        <h2 className="text-sm font-semibold text-slate-900 mb-3">Project Incidents ({(incidents || []).length})</h2>
         <div className="divide-y divide-slate-100 text-xs">
           {incidents.map((inc) => (
             <div key={inc.incidentId} className="py-2 flex justify-between">
@@ -622,8 +622,8 @@ export const ServiceDetailPage: React.FC<{
       </div>
 
       <div className="bg-white border border-slate-200 rounded-lg p-5">
-        <h2 className="text-sm font-semibold text-slate-900 mb-3">Associated Incidents ({data.incidents.length})</h2>
-        {data.incidents.length === 0 ? (
+        <h2 className="text-sm font-semibold text-slate-900 mb-3">Associated Incidents ({(data.incidents || []).length})</h2>
+        {(data.incidents || []).length === 0 ? (
           <p className="text-xs text-slate-500">No incidents associated with this service.</p>
         ) : (
           <div className="divide-y divide-slate-100 text-xs">

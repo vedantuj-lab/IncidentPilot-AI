@@ -30,11 +30,11 @@ export const InvestigationWorkspacePage: React.FC<{
         steps: InvestigationStep[];
         aiStatus: { provider: string; model: string; isConfigured: boolean };
       }>(`/api/incidents/${targetIncidentId}/investigation`);
-      setRuns(res.runs);
-      setHypotheses(res.hypotheses);
-      setSteps(res.steps);
-      setAiConfigured(res.aiStatus.isConfigured);
-      setAiModel(res.aiStatus.model);
+      setRuns(res?.runs || []);
+      setHypotheses(res?.hypotheses || []);
+      setSteps(res?.steps || []);
+      setAiConfigured(Boolean(res?.aiStatus?.isConfigured));
+      setAiModel(res?.aiStatus?.model || '');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load investigation state.');
     }
@@ -187,7 +187,7 @@ export const InvestigationWorkspacePage: React.FC<{
                 <div>
                   <div className="font-semibold text-emerald-800">Supporting Evidence</div>
                   <ul className="mt-1 list-disc list-inside text-slate-700 space-y-1">
-                    {h.supportingEvidence.length > 0 ? (
+                    {(h.supportingEvidence || []).length > 0 ? (
                       h.supportingEvidence.map((ev, i) => <li key={i}>{ev}</li>)
                     ) : (
                       <li className="text-slate-500">None recorded</li>
@@ -197,7 +197,7 @@ export const InvestigationWorkspacePage: React.FC<{
                 <div>
                   <div className="font-semibold text-amber-800">Contradictory / Correlation Notes</div>
                   <ul className="mt-1 list-disc list-inside text-slate-700 space-y-1">
-                    {h.contradictoryEvidence.length > 0 ? (
+                    {(h.contradictoryEvidence || []).length > 0 ? (
                       h.contradictoryEvidence.map((ev, i) => <li key={i}>{ev}</li>)
                     ) : (
                       <li className="text-slate-500">No contradictory evidence found</li>
