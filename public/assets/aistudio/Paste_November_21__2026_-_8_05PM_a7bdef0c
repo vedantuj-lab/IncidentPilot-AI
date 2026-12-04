@@ -1,0 +1,1541 @@
+# INCIDENTPILOT AI
+## COMPLETE UI/UX REDESIGN AND ROLE-BASED EXPERIENCE IMPLEMENTATION PROMPT
+
+You are working on the existing IncidentPilot AI application.
+
+Your task is to implement a complete, premium-quality, professional, realistic, visually attractive, fully responsive UI/UX experience across the entire website.
+
+IMPORTANT:
+- Do not create a new unrelated application.
+- Do not remove or damage existing functionality.
+- Preserve the IncidentPilot AI product concept, backend architecture, APIs, database structure, and core workflows.
+- Improve the entire existing website, including the landing page, login selection page, authentication screens, role-specific dashboards, individual features, reports, settings, and all other pages.
+- All buttons, navigation links, forms, charts, filters, tables, and interactive components must work.
+- Do not leave empty dashboards, unfinished pages, placeholder cards, non-functional buttons, or generic template sections.
+- Implement all requirements below across the complete application.
+
+==================================================
+1. APPLICATION IDENTITY
+==================================================
+
+Product name: IncidentPilot AI
+
+Tagline:
+"Find the cause. Reproduce the failure. Verify the recovery."
+
+Product description:
+
+IncidentPilot AI is an AI-assisted incident investigation and recovery-verification platform that helps software engineering teams investigate production incidents, identify possible root causes, reproduce failures in controlled environments, recommend fixes, test proposed solutions, and independently verify recovery.
+
+The website should look like a real commercial SaaS product used by professional software engineering teams.
+
+It must NOT look like:
+- A basic student project.
+- A generic admin dashboard.
+- A simple AI chatbot.
+- A static template.
+- A website with empty cards and fake buttons.
+
+The experience should feel like a premium combination of an observability platform, engineering control centre, incident management system, and AI-powered investigation workspace.
+
+==================================================
+2. FOUR SEPARATE LOGIN PORTALS
+==================================================
+
+Create exactly FOUR separate login portals.
+
+1. Admin Login
+2. Engineering Manager Login
+3. Backend Developer Login
+4. DevOps Engineer Login
+
+Every login must have:
+
+- Its own role-specific authentication screen.
+- Its own background image.
+- Its own color combination.
+- Its own dashboard.
+- Its own sidebar.
+- Its own navigation menu.
+- Its own feature pages.
+- Its own dashboard widgets.
+- Its own relevant demo data.
+- Its own permissions.
+- Its own account profile and settings.
+- Its own notifications and activity information.
+
+CRITICAL REQUIREMENT:
+
+Do not show the same features to all four users.
+
+Do not simply change the dashboard title while keeping the same sidebar.
+
+Each login must have a genuinely different working experience.
+
+Implement role-based access control in both the frontend and backend.
+
+Hiding a sidebar item is not sufficient. Users must also be prevented from accessing unauthorized pages and API endpoints.
+
+If a user tries to open a URL belonging to another role, show an appropriate access-denied page or redirect them to their own dashboard.
+
+==================================================
+3. REQUIRED WEBSITE WORKFLOW
+==================================================
+
+Implement the following exact navigation flow:
+
+STEP 1: LANDING PAGE
+
+When someone opens the website URL, the first page must always be the public IncidentPilot AI landing page.
+
+Do not directly open a dashboard.
+
+STEP 2: LOGIN DASHBOARD / ROLE SELECTION PAGE
+
+The landing page must contain a clear "Get Started" or "Sign In" button.
+
+When clicked, open a separate login selection page.
+
+This page must display four visually distinct login cards:
+
+- Admin Portal
+- Engineering Manager Portal
+- Backend Developer Portal
+- DevOps Engineer Portal
+
+Each card should have:
+- A unique icon.
+- A role-specific image.
+- A short description.
+- A distinct color combination.
+- A clear login button.
+- A hover animation.
+- A visual indication of the user's responsibility.
+
+STEP 3: SELECTED ROLE LOGIN
+
+When someone selects a login card, open that particular role's login page.
+
+Example:
+
+Landing Page
+→ Login Selection Dashboard
+→ Backend Developer Login
+→ Backend Developer Dashboard
+
+Another example:
+
+Landing Page
+→ Login Selection Dashboard
+→ Admin Login
+→ Admin Dashboard
+
+Do not send every role to the same login form without preserving the selected role.
+
+STEP 4: ROLE-SPECIFIC DASHBOARD
+
+After successful authentication, open the dashboard belonging to the selected role.
+
+STEP 5: ROLE-SPECIFIC FEATURES
+
+Every dashboard must have its own sidebar and feature navigation.
+
+When a user selects a feature, open that feature's dedicated page.
+
+The feature pages must contain relevant data, functional interactions, and appropriate visual design.
+
+STEP 6: LOGOUT
+
+When the user logs out:
+- Clear the authenticated session securely.
+- Return the user to the public landing page.
+- Do not leave the previous user's dashboard visible.
+- Do not retain access to protected pages through browser history.
+
+==================================================
+4. LOGIN PORTAL 1 — ADMIN
+==================================================
+
+Role: Platform Administrator
+
+Theme:
+Executive technology control centre.
+
+Suggested color combinations:
+- Charcoal + Electric Purple.
+- Black + Gold.
+- Deep Burgundy + Warm Grey.
+- Dark Graphite + Violet.
+
+Background image:
+Use a realistic, high-quality image of a modern technology operations centre, server infrastructure, or enterprise command centre.
+
+Do not reuse this image on other login pages.
+
+ADMIN SIDEBAR:
+
+1. Admin Overview
+2. User Management
+3. Role & Permissions
+4. Organization Management
+5. Workspace Management
+6. System Health
+7. Integration Management
+8. AI Configuration
+9. Security & Access
+10. Audit Logs
+11. Usage & Billing
+12. System Reports
+13. Platform Notifications
+14. Admin Settings
+15. Logout
+
+ADMIN DASHBOARD:
+
+Display:
+- Total registered users.
+- Active users.
+- Total organizations.
+- Total workspaces.
+- Total incidents across the platform.
+- Active integrations.
+- Failed integrations.
+- System availability.
+- AI usage statistics.
+- Recent security events.
+- Recent administrative activities.
+- Pending access requests.
+
+ADMIN FEATURES:
+
+A. User Management
+- View all users.
+- Search users.
+- Filter by role.
+- Create users.
+- Edit user details.
+- Activate or deactivate accounts.
+- Assign roles.
+- View last login.
+- View user activity.
+
+B. Role & Permissions
+- Display all four roles.
+- Show role-specific permissions.
+- Allow administrators to manage permissions.
+- Prevent unauthorized privilege escalation.
+
+C. Organization Management
+- View organizations.
+- Create organizations.
+- Edit organization details.
+- Manage organization members.
+- View organization-level usage.
+
+D. Workspace Management
+- Create and manage workspaces.
+- Assign users to workspaces.
+- View project and service information.
+- Monitor workspace activity.
+
+E. System Health
+- Backend health.
+- Database health.
+- API response time.
+- Background job status.
+- Authentication status.
+- Integration health.
+- Error rates.
+
+F. Integration Management
+- OpenTelemetry.
+- Prometheus.
+- GitHub.
+- Docker.
+- Other supported integrations.
+
+Display connection status accurately:
+Connected, Disconnected, Configuration Required, or Error.
+
+Do not show an integration as connected if no real connection exists.
+
+G. AI Configuration
+- AI provider configuration.
+- Model configuration.
+- Usage limits.
+- Investigation settings.
+- Confidence thresholds.
+- AI activity history.
+
+H. Security & Audit Logs
+- Login history.
+- Failed authentication attempts.
+- Permission changes.
+- Account activity.
+- Administrative changes.
+- Security events.
+
+I. Usage & Billing
+- Usage summaries.
+- Workspace consumption.
+- AI investigation usage.
+- Storage usage.
+- Plan information.
+
+All Admin features must be functional.
+
+==================================================
+5. LOGIN PORTAL 2 — ENGINEERING MANAGER
+==================================================
+
+Role: Engineering Manager / Technical Lead
+
+Theme:
+Professional engineering intelligence and team operations.
+
+Suggested color combinations:
+- Deep Navy + Emerald.
+- Indigo + Gold.
+- Slate Grey + Teal.
+- Dark Blue + Soft Orange.
+
+Background image:
+Use a realistic image of an engineering team collaborating in a modern software development office, with monitoring screens or a technical operations environment.
+
+This background must be different from the Admin, Backend Developer, and DevOps backgrounds.
+
+ENGINEERING MANAGER SIDEBAR:
+
+1. Manager Overview
+2. Incident Overview
+3. Incident Assignments
+4. Team Management
+5. Investigation Progress
+6. Root Cause Reports
+7. Recovery Verification
+8. Incident Timeline
+9. Service Reliability
+10. Performance Analytics
+11. SLA Monitoring
+12. Team Activity
+13. Reports & Exports
+14. Notifications
+15. Manager Settings
+16. Logout
+
+MANAGER DASHBOARD:
+
+Display:
+- Total incidents.
+- Open incidents.
+- Critical incidents.
+- Resolved incidents.
+- Average time to resolution.
+- Mean time to acknowledge.
+- Recovery verification success rate.
+- Incidents awaiting investigation.
+- Incidents awaiting approval.
+- Team workload.
+- SLA performance.
+- Recent incident activity.
+
+MANAGER FEATURES:
+
+A. Incident Overview
+- View incidents across authorized workspaces.
+- Filter by severity.
+- Filter by status.
+- Filter by service.
+- View incident details.
+- Monitor investigation progress.
+
+B. Incident Assignments
+- Assign incidents to developers or DevOps engineers.
+- Change incident ownership.
+- Set priority.
+- Set deadlines.
+- Track assignment status.
+
+C. Team Management
+- View team members.
+- View their assigned incidents.
+- View current workload.
+- Monitor investigation progress.
+- View individual performance indicators.
+
+D. Investigation Progress
+- View the progress of AI investigations.
+- View root-cause hypotheses.
+- View evidence supporting each hypothesis.
+- View contradictory evidence.
+- View investigation confidence.
+- Identify investigations requiring additional evidence.
+
+E. Root Cause Reports
+- View completed investigation reports.
+- Compare suspected and confirmed causes.
+- Review supporting logs and metrics.
+- Export reports.
+
+F. Recovery Verification
+- View proposed remediation status.
+- Review test results.
+- Review regression results.
+- View before-and-after service metrics.
+- Check whether recovery was independently verified.
+
+G. Service Reliability
+- View service health.
+- View incident frequency.
+- View recurring failures.
+- Monitor service reliability trends.
+
+H. Performance Analytics
+- Incident trends.
+- MTTR trends.
+- Resolution rates.
+- Severity distribution.
+- Team workload analytics.
+- Recovery verification statistics.
+
+I. SLA Monitoring
+- Track response targets.
+- Track resolution targets.
+- Show breached and at-risk incidents.
+- Display SLA trends.
+
+J. Reports & Exports
+- Generate incident reports.
+- Generate weekly summaries.
+- Generate team performance reports.
+- Export PDF and CSV reports.
+
+Managers must have management-level visibility but must not receive unrestricted Admin privileges.
+
+==================================================
+6. LOGIN PORTAL 3 — BACKEND DEVELOPER
+==================================================
+
+Role: Backend Software Developer
+
+Theme:
+Developer-focused investigation and debugging workspace.
+
+Suggested color combinations:
+- Midnight Purple + Cyan.
+- Dark Graphite + Neon Green.
+- Burgundy + Orange.
+- Deep Indigo + Lavender.
+
+Background image:
+Use a realistic software developer workspace with multiple monitors displaying source code, terminal windows, debugging tools, and software architecture.
+
+Use a unique background image. Do not reuse images from other login portals.
+
+BACKEND DEVELOPER SIDEBAR:
+
+1. Developer Overview
+2. My Assigned Incidents
+3. Error Investigation
+4. Log Explorer
+5. Trace Explorer
+6. Root Cause Analysis
+7. Code Change Correlation
+8. Failure Reproduction
+9. Debugging Workspace
+10. Remediation Suggestions
+11. Code Review
+12. Test Execution
+13. Regression Testing
+14. My Investigation History
+15. Developer Notifications
+16. Developer Settings
+17. Logout
+
+DEVELOPER DASHBOARD:
+
+Display:
+- My assigned incidents.
+- Incidents awaiting investigation.
+- Critical errors.
+- Active investigations.
+- Reproduction success rate.
+- Pending code reviews.
+- Tests executed.
+- Failed tests.
+- Verified fixes.
+- Recent code changes.
+- Recent investigation activity.
+
+BACKEND DEVELOPER FEATURES:
+
+A. My Assigned Incidents
+- Display incidents assigned to the logged-in developer.
+- Show severity.
+- Show affected service.
+- Show incident description.
+- Show assignment date.
+- Show investigation status.
+- Open the complete incident workspace.
+
+B. Error Investigation
+- View error details.
+- Inspect stack traces.
+- Identify error patterns.
+- Group related errors.
+- Compare repeated failures.
+
+C. Log Explorer
+- Search logs.
+- Filter by service.
+- Filter by timestamp.
+- Filter by severity.
+- Search error messages.
+- Display correlated log entries.
+
+D. Trace Explorer
+- Display request traces.
+- Show trace timelines.
+- Display service-to-service calls.
+- Identify slow operations.
+- Highlight failed spans.
+
+E. Root Cause Analysis
+- Display AI-generated root-cause hypotheses.
+- Show supporting evidence.
+- Show contradictory evidence.
+- Show confidence levels.
+- Link hypotheses to relevant logs, traces, and code changes.
+
+F. Code Change Correlation
+- Display recent code changes.
+- Show relevant commits.
+- Compare deployment and incident timelines.
+- Identify potentially related changes.
+
+G. Failure Reproduction
+- Select an incident.
+- Choose a reproduction scenario.
+- Configure test inputs.
+- Execute the scenario in an isolated environment.
+- Display execution logs.
+- Display reproduction results.
+
+H. Debugging Workspace
+- Display relevant error details.
+- Show reproduction steps.
+- Display suspected source files.
+- Show debugging results.
+- Provide a structured investigation workspace.
+
+I. Remediation Suggestions
+- Display suggested fixes.
+- Explain why each fix is recommended.
+- Show affected files.
+- Display potential risks.
+- Allow developers to review proposed changes.
+
+J. Code Review
+- Display proposed code changes.
+- Show before-and-after differences.
+- Allow approval or rejection where authorized.
+- Maintain an audit trail.
+
+K. Test Execution
+- Run unit tests.
+- Run integration tests.
+- Display test results.
+- Show execution logs.
+- Highlight failures.
+
+L. Regression Testing
+- Rerun the original failure scenario.
+- Check whether the previous issue still exists.
+- Display regression results.
+- Display related test coverage.
+
+The developer must not have access to Admin-only account management or unrestricted infrastructure configuration.
+
+==================================================
+7. LOGIN PORTAL 4 — DEVOPS ENGINEER
+==================================================
+
+Role: DevOps Engineer / Site Reliability Engineer
+
+Theme:
+Infrastructure operations and reliability command centre.
+
+Suggested color combinations:
+- Forest Green + Graphite.
+- Dark Teal + Orange.
+- Steel Grey + Emerald.
+- Black + Lime Green.
+
+Background image:
+Use a realistic server room, cloud infrastructure environment, network operations centre, or data centre with monitoring screens.
+
+This image must be different from all other role backgrounds.
+
+DEVOPS SIDEBAR:
+
+1. DevOps Overview
+2. Infrastructure Monitoring
+3. Service Health
+4. Metrics Explorer
+5. Deployment Monitoring
+6. Deployment History
+7. Service Dependencies
+8. Incident Monitoring
+9. Infrastructure Logs
+10. Container Monitoring
+11. Failure Simulation
+12. Recovery Verification
+13. Reliability Analytics
+14. Integration Status
+15. Operational Reports
+16. DevOps Notifications
+17. DevOps Settings
+18. Logout
+
+DEVOPS DASHBOARD:
+
+Display:
+- Total monitored services.
+- Healthy services.
+- Degraded services.
+- Unavailable services.
+- Active deployments.
+- Failed deployments.
+- Infrastructure alerts.
+- CPU utilization.
+- Memory utilization.
+- Request latency.
+- Error rate.
+- Recovery verification status.
+- Recent infrastructure events.
+
+DEVOPS FEATURES:
+
+A. Infrastructure Monitoring
+- Monitor service infrastructure.
+- Show CPU utilization.
+- Show memory consumption.
+- Show disk usage.
+- Show network activity.
+- Show resource trends.
+
+B. Service Health
+- Display all monitored services.
+- Show service status.
+- Show health checks.
+- Show uptime.
+- Show availability.
+- Highlight degraded services.
+
+C. Metrics Explorer
+- Display time-series metrics.
+- Filter by service.
+- Select time ranges.
+- Compare metrics.
+- View latency, error rate, throughput, CPU, and memory.
+
+D. Deployment Monitoring
+- View active deployments.
+- View deployment status.
+- Monitor deployment health.
+- Identify deployments associated with incidents.
+
+E. Deployment History
+- Display previous deployments.
+- Show deployment timestamps.
+- Show versions.
+- Show commit references.
+- Display success or failure.
+- Compare deployment and incident timelines.
+
+F. Service Dependencies
+- Display service dependency maps.
+- Show connections between services.
+- Highlight affected downstream services.
+- Identify dependency failures.
+
+G. Incident Monitoring
+- View infrastructure-related incidents.
+- Display severity and status.
+- Monitor active incidents.
+- Link relevant metrics and infrastructure events.
+
+H. Infrastructure Logs
+- Search infrastructure logs.
+- Filter by service.
+- Filter by severity.
+- Inspect container and deployment events.
+
+I. Container Monitoring
+- Display containers.
+- Show container health.
+- Show restart counts.
+- Show resource usage.
+- Display container logs.
+
+J. Failure Simulation
+- Select supported failure scenarios.
+- Run controlled simulations.
+- Display affected services.
+- Record simulation results.
+- Allow cancellation and safe cleanup.
+
+K. Recovery Verification
+- Check service health after remediation.
+- Compare before-and-after metrics.
+- Rerun relevant health checks.
+- Verify that the original failure scenario no longer occurs.
+- Display the actual verification outcome.
+
+L. Reliability Analytics
+- Service availability.
+- Incident frequency.
+- Failure trends.
+- Recovery time.
+- Deployment reliability.
+- Service-level objective performance.
+
+The DevOps Engineer must not have unrestricted access to Admin user management or financial settings.
+
+==================================================
+8. DIFFERENT EMAIL IDs AND AUTHENTICATION
+==================================================
+
+Create four separate role-based demo accounts.
+
+Use these demo identities:
+
+ADMIN:
+admin@incidentpilot.demo
+
+ENGINEERING MANAGER:
+manager@incidentpilot.demo
+
+BACKEND DEVELOPER:
+developer@incidentpilot.demo
+
+DEVOPS ENGINEER:
+devops@incidentpilot.demo
+
+These are sample demo identities, not real email addresses.
+
+Provide a clearly labelled demo login option on each role-specific login page.
+
+Use a secure demo password configured through environment variables or a development-only seed configuration. Never hardcode production credentials.
+
+Requirements:
+
+1. Each email must map to the correct role.
+2. Each account must open its own dashboard.
+3. Each account must receive only its permitted features.
+4. Each account must have independent user preferences.
+5. Each account must have independent notifications.
+6. Each account must have its own activity history.
+7. Each account must have role-specific demo records.
+
+Do not allow users to change their role simply by editing frontend data or URL parameters.
+
+GOOGLE SIGN-IN:
+
+Add a "Continue with Google" option to all four login portals.
+
+Implement real Google OAuth authentication using a supported authentication provider and correctly configured OAuth client credentials.
+
+Requirements:
+- Use the OAuth authorization-code flow with appropriate security protections.
+- Validate the authenticated Google identity on the backend.
+- Map the verified email to an authorized account and role.
+- Do not trust a role supplied by the frontend.
+- Do not automatically grant Admin privileges to an arbitrary Google account.
+- Provide a clear error if Google OAuth credentials are not configured.
+- Do not show a fake successful Google login.
+- If a user signs in with an email that is not authorized for that role, explain that the account is not permitted.
+- If Google OAuth cannot be configured in the current environment, keep email/password authentication and demo login fully functional.
+
+Google sign-in must never break the rest of the application.
+
+==================================================
+9. COMPLETE DEMO DATA FOR EVERY ROLE
+==================================================
+
+This is a very important requirement.
+
+Every role must have realistic, preloaded demo data.
+
+Do not create dashboards that contain only empty cards.
+
+Seed the database with interconnected synthetic demo data.
+
+Create at least:
+
+- 4 demo user accounts.
+- 2 organizations.
+- 4 workspaces.
+- 10 monitored services.
+- 20 incidents with different severities and statuses.
+- 30 deployment records.
+- 50 log entries.
+- 20 trace records.
+- 15 root-cause hypotheses.
+- 10 remediation proposals.
+- 20 test execution records.
+- 10 recovery verification records.
+- 15 notifications.
+- 20 audit events.
+- 10 service dependency relationships.
+
+The sample dataset must be internally consistent.
+
+For example:
+- An incident must reference a real seeded service.
+- A deployment must reference an existing workspace and service.
+- A root-cause hypothesis must reference an actual incident.
+- A remediation proposal must reference an existing investigation.
+- A test execution must reference an existing remediation or incident.
+- A recovery verification must reference a real test execution and incident.
+- Notifications must reference valid records where applicable.
+
+Use different incident types:
+
+1. API timeout.
+2. Database connection failure.
+3. Memory leak.
+4. High CPU utilization.
+5. Payment service failure.
+6. Kafka consumer lag.
+7. Deployment regression.
+8. Configuration error.
+9. Container restart loop.
+10. Database lock contention.
+
+Use different severities:
+- Critical.
+- High.
+- Medium.
+- Low.
+
+Use different statuses:
+- Open.
+- Investigating.
+- Reproduced.
+- Fix Proposed.
+- Awaiting Approval.
+- Testing.
+- Recovery Verified.
+- Resolved.
+- Inconclusive.
+
+Make sure the four dashboards display different information based on their roles.
+
+ADMIN sees platform-level information.
+
+ENGINEERING MANAGER sees team and incident-level information.
+
+BACKEND DEVELOPER sees assigned investigations, debugging, code changes, and tests.
+
+DEVOPS ENGINEER sees infrastructure, deployments, metrics, and service health.
+
+Provide sufficient records for every feature page, not only the main dashboard.
+
+SAMPLE DATA TRANSPARENCY:
+
+Clearly label seeded records as "Demo Data" or "Sample Workspace".
+
+Never represent synthetic data as actual production monitoring data.
+
+If an external integration is not connected, show sample data with an explicit sample label.
+
+==================================================
+10. COMPLETE COLOR SYSTEM
+==================================================
+
+The entire website must use a rich, sophisticated, multi-colour visual system.
+
+I specifically want you to use a wide range of colors and their shades across the website.
+
+Use colors from all these families:
+
+BLUE:
+- Navy.
+- Midnight Blue.
+- Royal Blue.
+- Electric Blue.
+- Sky Blue.
+- Steel Blue.
+- Cyan.
+- Teal.
+
+RED:
+- Crimson.
+- Burgundy.
+- Wine Red.
+- Scarlet.
+- Coral.
+- Rose.
+
+YELLOW AND ORANGE:
+- Gold.
+- Amber.
+- Mustard.
+- Yellow.
+- Tangerine.
+- Burnt Orange.
+- Peach.
+
+GREEN:
+- Forest Green.
+- Emerald.
+- Mint.
+- Sage.
+- Lime.
+- Olive.
+- Neon Green.
+
+PURPLE:
+- Deep Purple.
+- Violet.
+- Lavender.
+- Lilac.
+- Indigo.
+- Plum.
+
+BLACK, GREY AND BROWN:
+- Jet Black.
+- Charcoal.
+- Graphite.
+- Slate Grey.
+- Silver.
+- Warm Grey.
+- Taupe.
+- Bronze.
+- Copper.
+- Chocolate Brown.
+
+IMPORTANT COLOR RULES:
+
+1. Do not use one identical color combination throughout the entire website.
+2. Do not make every dashboard blue.
+3. Do not use the same color combination for all four login portals.
+4. Mix at least two complementary colors in dashboard backgrounds and important visual sections.
+5. Use gradients where appropriate.
+6. Use accent colors for different feature categories.
+7. Use appropriate severity colors for incident status.
+8. Maintain strong text contrast.
+9. Do not sacrifice readability for appearance.
+10. Avoid making every card use a bright gradient.
+11. Use darker and lighter shades to create depth.
+12. Keep the overall design professional rather than excessively colorful.
+
+Each role must have its own visual identity.
+
+Suggested role palette:
+
+ADMIN:
+Charcoal + Purple + Gold + Burgundy.
+
+ENGINEERING MANAGER:
+Navy + Emerald + Teal + Orange.
+
+BACKEND DEVELOPER:
+Graphite + Violet + Cyan + Neon Green.
+
+DEVOPS ENGINEER:
+Forest Green + Black + Steel Grey + Amber.
+
+FEATURE-LEVEL COLOR VARIATION:
+
+Do not use the exact same background color for every feature inside one role.
+
+For example, inside the Backend Developer portal:
+
+- Error Investigation: Burgundy + Charcoal.
+- Log Explorer: Graphite + Cyan.
+- Trace Explorer: Indigo + Purple.
+- Root Cause Analysis: Violet + Gold.
+- Failure Reproduction: Dark Green + Graphite.
+- Remediation Suggestions: Orange + Slate.
+- Test Execution: Emerald + Charcoal.
+- Regression Testing: Teal + Navy.
+
+Apply the same design principle to Admin, Engineering Manager, and DevOps.
+
+The sidebar may use a consistent role-specific base color, but the active navigation item, icons, feature headers, charts, highlights, and dashboard sections should have coordinated variations.
+
+Every feature should feel visually distinct while remaining part of the same product.
+
+==================================================
+11. BACKGROUND IMAGES FOR THE ENTIRE WEBSITE
+==================================================
+
+Use realistic, high-quality images throughout the application.
+
+Do not use generic abstract illustrations everywhere.
+
+Use relevant images from these categories:
+
+LANDING PAGE:
+- Professional software engineering teams.
+- Modern server infrastructure.
+- Cloud computing environments.
+- Developers investigating incidents.
+- Monitoring and observability screens.
+
+LOGIN SELECTION PAGE:
+Use four different images, one for each role.
+
+ADMIN:
+Enterprise technology operations centre.
+
+ENGINEERING MANAGER:
+Engineering team collaborating around monitoring dashboards.
+
+BACKEND DEVELOPER:
+Software developer workspace with code and multiple monitors.
+
+DEVOPS ENGINEER:
+Server room, cloud infrastructure, or network operations centre.
+
+ROLE DASHBOARDS:
+
+Each dashboard must have a unique background image or a unique visual background treatment.
+
+Do not repeat the same image across the four dashboards.
+
+FEATURE PAGES:
+
+Use appropriate feature-specific background images or image treatments.
+
+Examples:
+
+- User Management: Modern enterprise office or team environment.
+- System Health: Server infrastructure.
+- Incident Overview: Operations monitoring centre.
+- Team Management: Collaborative engineering team.
+- Log Explorer: Developer terminal workspace.
+- Trace Explorer: Distributed system architecture visual.
+- Root Cause Analysis: Technical investigation workspace.
+- Failure Reproduction: Isolated testing environment.
+- Infrastructure Monitoring: Data centre.
+- Deployment Monitoring: Cloud infrastructure.
+- Recovery Verification: Engineering testing environment.
+- Reports: Professional analytics workspace.
+
+IMAGE DESIGN RULES:
+
+1. Images must be realistic and relevant.
+2. Avoid cartoon-style graphics.
+3. Avoid random stock images that have nothing to do with the feature.
+4. Do not reuse the same background image repeatedly.
+5. Do not place images where they make tables or text difficult to read.
+6. Use dark or gradient overlays when necessary.
+7. Use appropriate image cropping and positioning.
+8. Maintain a premium enterprise SaaS appearance.
+9. Use optimized images so the website loads quickly.
+10. Provide fallback backgrounds if an image fails to load.
+
+Use locally stored assets or reliable image sources where possible.
+
+Do not make the entire dashboard an image. The data, charts, tables, and functional interface must remain the main focus.
+
+==================================================
+12. DASHBOARD DESIGN AND DATA PRESENTATION
+==================================================
+
+Every role-specific dashboard must be visually rich and data-driven.
+
+Use:
+
+- KPI cards.
+- Interactive charts.
+- Line graphs.
+- Bar charts.
+- Donut charts.
+- Progress indicators.
+- Status badges.
+- Data tables.
+- Activity timelines.
+- Notification panels.
+- Service health indicators.
+- Recent activity sections.
+- Search and filtering tools.
+
+Each dashboard must have:
+
+1. A unique welcome section.
+2. A role-specific dashboard title.
+3. A short description.
+4. Relevant KPI cards.
+5. Interactive visualizations.
+6. Recent activity.
+7. Important alerts.
+8. Quick actions.
+9. Recent records.
+10. A useful empty state where no data exists.
+
+Use realistic values from the seeded demo dataset.
+
+Do not randomly generate unrelated values every time the page refreshes.
+
+The numbers displayed in KPI cards must match the underlying records and filters.
+
+Charts should be generated from actual application data.
+
+When a user changes a filter, the relevant charts and tables should update.
+
+==================================================
+13. SIDEBAR AND NAVIGATION DESIGN
+==================================================
+
+Create four separate role-specific sidebar systems.
+
+Each sidebar must have:
+- Role-specific branding.
+- Role-specific navigation.
+- Relevant icons.
+- Clear active navigation state.
+- Expandable groups where useful.
+- Tooltips.
+- Responsive collapse behavior.
+- A profile section.
+- Logout.
+
+The sidebar must never display features belonging to another role.
+
+Use distinct iconography and visual treatments for different feature groups.
+
+When the user navigates between features:
+- Preserve the selected workspace where appropriate.
+- Avoid unnecessary full-page reloads.
+- Maintain correct active navigation.
+- Keep the user's current role and permissions intact.
+
+For mobile:
+- Use a collapsible navigation drawer.
+- Make all menu items accessible.
+- Prevent content overflow.
+
+==================================================
+14. FONT, TYPOGRAPHY AND TEXT IMPROVEMENT
+==================================================
+
+Improve the entire website's typography.
+
+Use a professional font combination such as:
+- Inter.
+- Manrope.
+- Plus Jakarta Sans.
+- DM Sans.
+
+Use a consistent typography hierarchy.
+
+Suggested sizing:
+
+Main landing page heading:
+48–64px desktop.
+
+Section headings:
+28–36px.
+
+Dashboard headings:
+26–32px.
+
+Feature headings:
+22–28px.
+
+Card headings:
+15–18px.
+
+Body text:
+14–16px.
+
+Supporting labels:
+12–14px.
+
+Make sure:
+- Text is readable.
+- Font colors contrast with backgrounds.
+- Headings have appropriate weight.
+- Numbers in KPI cards are prominent.
+- Labels are not too small.
+- Tables remain readable.
+- Long text does not overflow.
+- Buttons have consistent typography.
+
+Avoid using extremely small text throughout the dashboard.
+
+==================================================
+15. LANDING PAGE DESIGN
+==================================================
+
+Create a premium, impressive landing page.
+
+The landing page should immediately explain what IncidentPilot AI does.
+
+Required sections:
+
+A. Navigation Bar
+- IncidentPilot AI logo.
+- Product.
+- Capabilities.
+- How It Works.
+- Security.
+- About.
+- Sign In.
+- Get Started.
+
+B. Hero Section
+
+Headline:
+"Find the Cause. Reproduce the Failure. Verify the Recovery."
+
+Supporting text:
+
+"IncidentPilot AI helps engineering teams investigate software incidents, identify evidence-backed root causes, reproduce failures safely, test remediation, and independently verify service recovery."
+
+Buttons:
+- Explore Platform.
+- Get Started.
+
+Include a relevant, realistic engineering operations background image.
+
+Use a sophisticated multi-colour gradient overlay.
+
+C. Problem Section
+
+Explain the problems with traditional incident investigation:
+- Fragmented logs.
+- Unclear root causes.
+- Difficult failure reproduction.
+- Risky remediation.
+- Unverified recovery.
+
+D. Solution Section
+
+Explain the IncidentPilot AI workflow:
+
+1. Detect.
+2. Investigate.
+3. Identify.
+4. Reproduce.
+5. Remediate.
+6. Test.
+7. Verify.
+
+E. Feature Highlights
+
+Show the main product capabilities with appropriate images, icons, and descriptions.
+
+F. How It Works
+
+Display a clear visual workflow.
+
+G. Role-Based Access
+
+Introduce the four portals:
+- Admin.
+- Engineering Manager.
+- Backend Developer.
+- DevOps Engineer.
+
+H. Sample Investigation
+
+Show an illustrative incident investigation with:
+- Incident description.
+- Supporting evidence.
+- Root-cause hypothesis.
+- Reproduction result.
+- Proposed remediation.
+- Test results.
+- Recovery verification.
+
+Clearly label this as an illustrative sample.
+
+I. Final Call to Action
+
+"Take Control of Your Incident Lifecycle."
+
+Button:
+"Get Started"
+
+J. Footer
+
+Include:
+- Product links.
+- Documentation.
+- Security.
+- Contact.
+- Privacy.
+- Terms.
+
+Do not invent real customer logos, testimonials, partnerships, or certifications.
+
+==================================================
+16. FEATURE PAGE DESIGN
+==================================================
+
+Every feature must have its own complete page.
+
+Each feature page should contain:
+
+- Feature-specific heading.
+- Short explanation.
+- Relevant background treatment.
+- Feature-specific color combination.
+- Relevant KPI information.
+- Data tables or charts.
+- Search.
+- Filters.
+- Sorting.
+- Action buttons.
+- Detail views.
+- Loading states.
+- Error states.
+- Success notifications.
+- Empty states.
+
+Do not create pages that only display a title and a few empty cards.
+
+For example, the Log Explorer should contain actual sample logs, filters, search, severity badges, timestamps, and detailed log inspection.
+
+The Incident Overview should contain incident records, severity distribution, status distribution, filters, and incident detail pages.
+
+The Recovery Verification page should show actual verification checks and their results.
+
+Every feature must be usable during a live demonstration.
+
+==================================================
+17. FUNCTIONAL INTERACTION REQUIREMENTS
+==================================================
+
+Make the website genuinely interactive.
+
+Implement:
+
+- Working login.
+- Working logout.
+- Role-based navigation.
+- Working search.
+- Working filters.
+- Working sorting.
+- Working pagination.
+- Working tabs.
+- Working dropdowns.
+- Working modal dialogs.
+- Working forms.
+- Working data tables.
+- Working charts.
+- Working notifications.
+- Working profile settings.
+- Working report exports.
+- Working incident detail pages.
+- Working workspace switching where authorized.
+
+All create, edit, delete, assign, approve, reject, and status-update actions must behave correctly within the user's permissions.
+
+Use proper form validation.
+
+Display clear success and error messages.
+
+Persist appropriate changes in the database.
+
+Do not make buttons appear functional if they do nothing.
+
+If an external integration requires credentials, show the actual connection status and configuration requirements.
+
+==================================================
+18. RESPONSIVE DESIGN
+==================================================
+
+The entire website must work smoothly on:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+
+Requirements:
+
+- No horizontal overflow.
+- No overlapping text.
+- No broken navigation.
+- Responsive charts.
+- Responsive tables.
+- Collapsible sidebars.
+- Mobile-friendly forms.
+- Correct image cropping.
+- Proper spacing.
+- Touch-friendly buttons.
+
+==================================================
+19. PERFORMANCE AND VISUAL QUALITY
+==================================================
+
+Maintain a professional and polished experience.
+
+Implement:
+- Smooth transitions.
+- Subtle hover animations.
+- Appropriate shadows.
+- Consistent rounded corners.
+- Clear visual hierarchy.
+- Balanced spacing.
+- Fast loading.
+- Optimized images.
+- Skeleton loading states.
+- Smooth navigation.
+
+Avoid:
+- Excessive animations.
+- Excessive glassmorphism.
+- Too many glowing effects.
+- Overcrowded dashboards.
+- Repeated card layouts without purpose.
+- Excessively bright backgrounds behind text.
+- Random colors with no design logic.
+
+Use animations to improve the experience, not distract from it.
+
+==================================================
+20. SECURITY AND DATA INTEGRITY
+==================================================
+
+The visual redesign must not weaken application security.
+
+Requirements:
+
+- Backend-enforced role permissions.
+- Secure session handling.
+- Protected routes.
+- Validated user input.
+- Secure authentication.
+- No exposed API secrets.
+- No hardcoded production passwords.
+- Audit important user actions.
+- Prevent cross-role data leakage.
+- Prevent unauthorized workspace access.
+
+Demo data must be clearly identified.
+
+Do not claim real integrations are connected when they are not.
+
+Do not display an AI-generated hypothesis as a confirmed root cause.
+
+Do not display a proposed fix as an applied fix.
+
+Do not show recovery as verified unless the actual verification checks have passed.
+
+If a result is unavailable, display "Not available" or "Inconclusive" rather than inventing a result.
+
+==================================================
+21. FINAL IMPLEMENTATION CHECKLIST
+==================================================
+
+Before considering the redesign complete, test every requirement below.
+
+LANDING PAGE:
+- Opens first.
+- Has all required sections.
+- Contains relevant images.
+- Has working navigation.
+- Get Started opens login selection.
+
+LOGIN SELECTION:
+- Displays four separate portals.
+- Every portal has a different image.
+- Every portal has a different color combination.
+- Every portal opens its own login page.
+
+AUTHENTICATION:
+- Four separate demo accounts work.
+- Each account maps to the correct role.
+- Google sign-in works when properly configured.
+- Unconfigured Google OAuth displays a clear message.
+- Logout works correctly.
+
+ROLE SEPARATION:
+- Admin sees only Admin features.
+- Engineering Manager sees only Manager features.
+- Backend Developer sees only Developer features.
+- DevOps Engineer sees only DevOps features.
+- Unauthorized routes are blocked.
+- Backend permissions are enforced.
+
+DASHBOARDS:
+- Each role has a different dashboard.
+- Each role has its own background image.
+- Each role has relevant KPI cards.
+- Each dashboard contains realistic demo data.
+- Charts match the underlying records.
+
+FEATURES:
+- Every sidebar item opens a working page.
+- Every page has relevant data.
+- Search works.
+- Filters work.
+- Forms work.
+- Actions work.
+- Notifications work.
+- Reports can be exported where applicable.
+
+VISUAL DESIGN:
+- Multiple color families are used throughout the website.
+- No single color dominates every page.
+- Every role has its own visual identity.
+- Individual features have coordinated color variations.
+- Images are realistic and relevant.
+- Typography is improved.
+- Desktop and mobile layouts work.
+
+DATA:
+- Seeded data is available for all four roles.
+- Data is interconnected.
+- Sample records are clearly labelled.
+- Dashboard totals match actual seeded records.
+- Data does not randomly change on refresh.
+
+SECURITY:
+- Users cannot access other roles' features.
+- Sessions are handled securely.
+- Backend authorization is enforced.
+- Production credentials are not hardcoded.
+
+==================================================
+22. FINAL INSTRUCTION
+==================================================
+
+Implement the complete UI/UX redesign across the existing IncidentPilot AI application.
+
+Do not stop after designing the landing page.
+
+Do not stop after designing the four login pages.
+
+Do not stop after designing the four dashboards.
+
+Continue through every sidebar feature and every individual feature page.
+
+All four role-based experiences must be complete, visually distinct, populated with relevant demo data, and functionally connected to the application's backend.
+
+Preserve the existing IncidentPilot AI investigation workflow.
+
+The final result must look and behave like a professional enterprise SaaS platform that can be demonstrated directly during the hackathon.
+
+Before finishing:
+1. Run the application.
+2. Test all four login accounts.
+3. Navigate through every role's sidebar.
+4. Test all important buttons and forms.
+5. Verify that role permissions work.
+6. Verify that seeded demo data appears correctly.
+7. Check the browser console for errors.
+8. Fix broken API calls and rendering errors.
+9. Check responsive layouts.
+10. Confirm that the landing-to-login-to-dashboard workflow works from beginning to end.
+
+Do not merely describe what needs to be implemented.
+
+Actually implement it in the existing project, inspect the result, fix errors, and continue until all achievable requirements are working.

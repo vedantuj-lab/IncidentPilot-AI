@@ -1,0 +1,6 @@
+{
+  "name": "IncidentPilot AI",
+  "description": "Find the cause. Reproduce the failure. Verify the recovery. AI-powered software incident investigation and recovery-verification platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

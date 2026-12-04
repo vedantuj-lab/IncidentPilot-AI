@@ -1,0 +1,2290 @@
+# MASTER PROMPT — INCIDENTPILOT AI
+## Complete Functional Website and Full-Stack Application
+
+Act as a senior full-stack software architect, AI engineer, DevOps engineer, database architect, cybersecurity engineer and product developer.
+
+Your task is to BUILD a complete, functional, full-stack web application named **IncidentPilot AI**.
+
+Do not merely generate a landing page, static dashboard, UI mockup, clickable prototype or collection of disconnected screens.
+
+Build the actual application with a working frontend, backend, database structure, authentication, role-based access, API integrations, incident workflows, AI investigation capabilities, controlled execution, remediation workflows, testing and recovery verification.
+
+The application must be organised so that its visual design can be upgraded later using a separate UI/UX prompt. Do not spend this stage inventing elaborate visual styling. Prioritise functionality, correct application architecture, complete workflows, meaningful data and reliable behaviour.
+
+---
+
+# 1. PRODUCT IDENTITY
+
+**Product name:** IncidentPilot AI
+
+**Tagline:** Find the cause. Reproduce the failure. Verify the recovery.
+
+**Category:** AI-powered software incident investigation and recovery-verification platform.
+
+**Selected hackathon:** Homingo Hackathon 2026.
+
+**Selected track:** Track 2 — Automation.
+
+**Selected problem:** B3 — AI On-Call Engineer.
+
+## Product description
+
+IncidentPilot AI is an AI-assisted software incident investigation and recovery-verification platform designed to help engineering teams understand, investigate and resolve software failures.
+
+Modern applications consist of multiple connected services. When an application fails, engineers often have to manually inspect logs, metrics, traces, deployment history and code changes to identify the root cause.
+
+IncidentPilot AI brings this information together.
+
+It analyses available evidence, generates possible root-cause hypotheses, attempts to reproduce failures in a controlled environment, proposes remediation, executes relevant tests and independently checks whether the system has recovered.
+
+The platform must distinguish between:
+
+- Observed facts.
+- AI-generated hypotheses.
+- Proposed remediation.
+- Actual test results.
+- Verified recovery.
+
+Never report a proposed solution as a completed fix.
+
+Never report recovery unless the required verification checks have passed.
+
+## Core value proposition
+
+Move engineering teams from:
+
+Manual incident detection → Searching through logs → Uncertain diagnosis → Trial-and-error fixes → Unverified recovery.
+
+To:
+
+Incident detection → Evidence collection → AI investigation → Reproducible failure → Proposed remediation → Automated testing → Independently verified recovery.
+
+## Primary product differentiator
+
+IncidentPilot AI should not be another generic AI log analyser.
+
+Its central value is the complete investigation and recovery-verification workflow:
+
+1. Collect and correlate incident evidence.
+2. Generate evidence-backed root-cause hypotheses.
+3. Attempt to reproduce the failure in an isolated environment.
+4. Generate a proposed remediation.
+5. Run relevant tests.
+6. Independently verify whether the original problem has been resolved.
+7. Produce a complete investigation report.
+
+This positioning is a proposed differentiation, not a claim that competitors lack every one of these capabilities.
+
+---
+
+# 2. PRIMARY DEVELOPMENT OBJECTIVE
+
+Build a complete application that allows an engineering team to:
+
+1. Create an account and sign in.
+2. Create or join a project.
+3. Register software services.
+4. Connect supported telemetry sources.
+5. Create or receive incidents.
+6. View incident information.
+7. Start an AI investigation.
+8. Examine logs, metrics and traces.
+9. Review root-cause hypotheses.
+10. View supporting and contradictory evidence.
+11. Attempt controlled failure reproduction.
+12. Generate a remediation proposal.
+13. Review the proposed code changes.
+14. Execute tests in a controlled environment.
+15. Review test results.
+16. Verify recovery independently.
+17. Generate and export incident reports.
+18. View previous incidents and investigations.
+19. Monitor service health.
+20. Review activity and audit history.
+
+All major application modules must be connected through real application state and backend APIs.
+
+---
+
+# 3. USER ROLES AND AUTHENTICATION
+
+Implement secure authentication and role-based access control.
+
+Create the following roles.
+
+## 3.1 Administrator
+
+The administrator manages the platform.
+
+Permissions:
+
+- View platform overview.
+- Manage users.
+- Manage roles and permissions.
+- View all authorised projects.
+- Manage system configuration.
+- View integration status.
+- Manage supported integrations.
+- Review audit logs.
+- Monitor execution activity.
+- Configure investigation limits.
+- Manage system-wide settings.
+
+## 3.2 Engineering Manager
+
+The engineering manager manages projects, services and incidents.
+
+Permissions:
+
+- Create and manage projects.
+- Register services.
+- Invite team members.
+- Assign incident owners.
+- View all project incidents.
+- Start investigations.
+- Review root-cause reports.
+- Review remediation proposals.
+- Approve or reject proposed changes.
+- Review recovery results.
+- View team performance.
+- Export incident reports.
+
+## 3.3 Backend Developer
+
+The developer investigates application failures and reviews proposed code changes.
+
+Permissions:
+
+- View assigned projects.
+- View authorised incidents.
+- Inspect logs, metrics and traces.
+- Start investigations when authorised.
+- Review root-cause hypotheses.
+- View relevant code references.
+- Review proposed patches.
+- Run authorised tests.
+- Submit remediation suggestions.
+- Review test results.
+- View incident history.
+
+## 3.4 DevOps Engineer
+
+The DevOps engineer manages operational monitoring and controlled execution.
+
+Permissions:
+
+- Register monitored services.
+- Configure telemetry integrations.
+- Monitor service health.
+- View infrastructure metrics.
+- Investigate incidents.
+- View traces and logs.
+- Manage authorised reproduction environments.
+- Execute approved test workflows.
+- Review recovery verification.
+- View operational audit records.
+
+## 3.5 Role-based navigation
+
+The application must display navigation and actions based on the authenticated user's role.
+
+Do not show identical dashboards and unrestricted functionality to every role.
+
+For example:
+
+- Administrators receive platform administration functionality.
+- Engineering managers receive project and incident-management functionality.
+- Developers receive investigation and remediation functionality.
+- DevOps engineers receive monitoring, telemetry and execution functionality.
+
+Enforce permissions on the backend. Hiding a button in the frontend is not sufficient security.
+
+## 3.6 Authentication requirements
+
+Implement:
+
+- Sign up.
+- Login.
+- Logout.
+- Password reset.
+- Session management.
+- Protected routes.
+- Role-based permissions.
+- Account profile.
+- Team membership.
+- Invitation workflow.
+
+Where Google authentication is supported, provide Google sign-in through a properly configured OAuth integration.
+
+Never hardcode production credentials.
+
+Never expose API keys or authentication secrets in frontend code.
+
+---
+
+# 4. APPLICATION MODULES
+
+Build the following complete modules.
+
+## MODULE 1 — MAIN DASHBOARD
+
+Create an operational dashboard for IncidentPilot AI.
+
+Display:
+
+### Incident overview
+
+- Total incidents.
+- Open incidents.
+- Investigations running.
+- Resolved and verified incidents.
+- Partially recovered incidents.
+- Failed investigations.
+- Critical incidents.
+
+### Operational metrics
+
+- Average investigation duration.
+- Root-cause identification rate.
+- Reproduction success rate.
+- Patch test-pass rate.
+- Recovery verification rate.
+- Current service availability.
+- Recent incident activity.
+
+### Service health
+
+Show:
+- Healthy services.
+- Degraded services.
+- Unavailable services.
+- Services without sufficient telemetry.
+- Services with active incidents.
+
+### Recent activity
+
+Display:
+- New incidents.
+- Investigation starts.
+- New hypotheses.
+- Remediation proposals.
+- Test execution.
+- Approval requests.
+- Recovery verification results.
+
+### Dashboard filters
+
+Allow filtering by:
+- Project.
+- Service.
+- Incident severity.
+- Incident status.
+- Date range.
+- Incident owner.
+
+IMPORTANT:
+
+All dashboard values must come from application data or clearly identified sample data.
+
+Do not generate random numbers on every refresh.
+
+Do not display fabricated live monitoring information.
+
+---
+
+## MODULE 2 — PROJECT MANAGEMENT
+
+Create a complete project-management section.
+
+Users should be able to:
+
+- Create a project.
+- Edit project details.
+- Archive a project.
+- View project information.
+- Add team members.
+- Assign roles.
+- Register services.
+- View project incidents.
+- Configure project settings.
+- Configure telemetry sources.
+
+Each project must contain:
+
+- Project ID.
+- Project name.
+- Description.
+- Owner.
+- Team members.
+- Created date.
+- Services.
+- Environments.
+- Incident history.
+- Integration configuration.
+
+A project must be isolated from other projects unless the user has the required permissions.
+
+---
+
+## MODULE 3 — SERVICE MANAGEMENT
+
+Create a service registry.
+
+Users should be able to register:
+
+- Frontend services.
+- Backend APIs.
+- Authentication services.
+- Payment services.
+- Database services.
+- Queue and messaging services.
+- Microservices.
+- External dependencies.
+
+Each service should contain:
+
+- Service name.
+- Service identifier.
+- Description.
+- Project.
+- Environment.
+- Service type.
+- Repository reference, if configured.
+- Monitoring configuration.
+- Health status.
+- Last observed activity.
+- Associated incidents.
+
+Allow users to edit, disable and remove services subject to permissions.
+
+### Service dependency view
+
+Show the relationships between registered services.
+
+Example:
+
+Frontend → API Gateway → Order Service → Payment Service → Database.
+
+Allow users to inspect each service and its associated dependencies.
+
+Do not invent dependencies. Use configured relationships or discovered telemetry.
+
+---
+
+## MODULE 4 — INCIDENT MANAGEMENT
+
+This is one of the most important modules.
+
+Create a complete incident-management system.
+
+### Incident creation
+
+Allow users to create incidents manually.
+
+Support incident intake from authorised integrations.
+
+Each incident must contain:
+
+- Incident ID.
+- Title.
+- Description.
+- Project.
+- Affected service.
+- Severity.
+- Status.
+- Detection time.
+- Source.
+- Assigned engineer.
+- Environment.
+- Relevant time window.
+- Associated evidence.
+
+### Severity levels
+
+- Critical.
+- High.
+- Medium.
+- Low.
+- Informational.
+
+### Incident statuses
+
+- New.
+- Investigating.
+- Evidence collection.
+- Root cause identified.
+- Reproduction in progress.
+- Remediation proposed.
+- Awaiting approval.
+- Testing.
+- Recovery verification.
+- Resolved and verified.
+- Partially recovered.
+- Recovery failed.
+- Regression detected.
+- Inconclusive.
+
+### Incident management functionality
+
+Allow authorised users to:
+
+- Create incidents.
+- Edit incident details.
+- Assign owners.
+- Change severity.
+- Update status.
+- Add comments.
+- Attach evidence.
+- Start investigation.
+- Review investigation history.
+- View related incidents.
+- Export incident reports.
+
+All status transitions must be validated.
+
+For example, an incident cannot be marked Resolved and Verified merely because an AI investigation has finished.
+
+---
+
+# 5. EVIDENCE-BASED INVESTIGATION ENGINE
+
+This is the first core capability.
+
+Build a complete investigation workflow.
+
+## MODULE 5 — LOG ANALYSIS
+
+Support structured log ingestion.
+
+The application should:
+
+- Receive log records.
+- Parse timestamps.
+- Identify log severity.
+- Identify service names.
+- Extract error messages.
+- Group repeated errors.
+- Identify recurring patterns.
+- Filter logs by time.
+- Search logs.
+- Connect logs with incident IDs.
+- Link relevant log records to hypotheses.
+
+Support structured JSON logs as a primary format.
+
+Example log structure:
+
+{
+  "timestamp": "2026-11-21T10:30:00Z",
+  "service": "payment-service",
+  "level": "ERROR",
+  "message": "Database connection pool exhausted",
+  "trace_id": "trace-123",
+  "environment": "staging"
+}
+
+Provide:
+- Search.
+- Filters.
+- Sorting.
+- Pagination.
+- Time-range selection.
+- Log details.
+
+Do not fabricate log records and present them as real production telemetry.
+
+## MODULE 6 — METRICS ANALYSIS
+
+Create a metrics analysis interface.
+
+Support metrics including:
+
+- CPU utilisation.
+- Memory usage.
+- Request rate.
+- Error rate.
+- Response latency.
+- Database connections.
+- Queue length.
+- Service availability.
+
+Provide:
+
+- Time-series charts.
+- Before-incident comparison.
+- During-incident comparison.
+- After-incident comparison.
+- Anomaly indicators.
+- Metric details.
+- Service-level filtering.
+
+Use Prometheus-compatible integration architecture.
+
+If Prometheus credentials or endpoints are unavailable, show an explicit connection status and provide a clearly labelled sample environment.
+
+## MODULE 7 — DISTRIBUTED TRACE ANALYSIS
+
+Support OpenTelemetry-compatible trace information.
+
+Display:
+
+- Trace ID.
+- Span ID.
+- Service name.
+- Parent-child span relationship.
+- Duration.
+- Start and end timestamps.
+- Error status.
+- Downstream dependency.
+- Relevant events.
+
+Provide a trace timeline or waterfall view.
+
+Allow users to inspect slow and failed spans.
+
+Connect trace information to relevant logs and incident records.
+
+## MODULE 8 — DEPLOYMENT AND CODE-CHANGE CORRELATION
+
+Create a deployment history section.
+
+Allow authorised integrations to provide:
+
+- Commit ID.
+- Commit message.
+- Author.
+- Changed files.
+- Deployment timestamp.
+- Environment.
+- Application version.
+- Deployment status.
+
+The investigation engine should compare deployment timing with incident timing.
+
+It should identify potentially relevant changes.
+
+IMPORTANT:
+
+A deployment occurring before an incident is a correlation, not proof of causation.
+
+The AI must explain this distinction.
+
+## MODULE 9 — ROOT-CAUSE HYPOTHESIS ENGINE
+
+This is a central AI capability.
+
+When a user starts an investigation:
+
+1. Retrieve incident details.
+2. Identify the affected services.
+3. Determine the relevant time window.
+4. Retrieve available logs.
+5. Retrieve available metrics.
+6. Retrieve available traces.
+7. Retrieve deployment and code-change information.
+8. Normalise evidence.
+9. Correlate relevant events.
+10. Generate possible root causes.
+11. Rank hypotheses.
+12. Identify supporting evidence.
+13. Identify contradictory evidence.
+14. Request additional information when necessary.
+15. Produce a structured investigation result.
+
+### Hypothesis structure
+
+Every hypothesis must contain:
+
+- Hypothesis ID.
+- Incident ID.
+- Explanation.
+- Affected service.
+- Supporting evidence.
+- Contradictory evidence.
+- Evidence references.
+- Confidence level.
+- Confidence explanation.
+- Recommended next investigation step.
+- Status.
+
+Example:
+
+Hypothesis 1:
+Database connection pool exhaustion.
+
+Supporting evidence:
+- Database connection count increased.
+- Connection acquisition errors appeared.
+- API latency increased.
+- Relevant errors occurred before payment failures.
+
+Hypothesis 2:
+Payment-service timeout.
+
+Supporting evidence:
+- Payment-service response latency increased.
+- Downstream calls timed out.
+
+Hypothesis 3:
+Recent deployment regression.
+
+Supporting evidence:
+- Error rate increased after a deployment.
+
+These examples are illustrative. Actual hypotheses must be generated from the available evidence.
+
+### Confidence and uncertainty
+
+Use:
+- High.
+- Medium.
+- Low.
+- Insufficient evidence.
+
+Do not treat confidence as a mathematically calibrated probability unless a calibration method has actually been implemented and evaluated.
+
+The system must be able to report:
+
+"Investigation inconclusive: insufficient evidence to identify a reliable root cause."
+
+Never invent evidence.
+
+---
+
+# 6. INCIDENT REPRODUCTION AND CONTROLLED EXECUTION
+
+This is the second major product capability.
+
+## MODULE 10 — REPRODUCTION WORKSPACE
+
+Build a controlled incident-reproduction workspace.
+
+Its purpose is to attempt to recreate the original failure in an isolated environment.
+
+### Workflow
+
+1. Identify the suspected failure.
+2. Determine the relevant application or service.
+3. Identify required dependencies.
+4. Prepare the reproduction environment.
+5. Load the test configuration.
+6. Execute the reproduction scenario.
+7. Capture logs and outputs.
+8. Determine whether the failure was reproduced.
+9. Save the reproduction result.
+
+### Reproduction statuses
+
+- Not started.
+- Preparing environment.
+- Running.
+- Failure reproduced.
+- Failure not reproduced.
+- Execution failed.
+- Inconclusive.
+
+The application must not claim that an incident was reproduced unless the reproduction actually occurred.
+
+### Reproduction history
+
+Store:
+- Reproduction ID.
+- Incident ID.
+- Environment.
+- Execution time.
+- Configuration.
+- Commands or approved test actions.
+- Output.
+- Logs.
+- Result.
+- Failure reason.
+
+## MODULE 11 — SANDBOX MANAGER
+
+Use Docker-based isolated execution where supported by the execution environment.
+
+Implement:
+
+- Restricted containers.
+- Resource limits.
+- Execution timeouts.
+- Controlled filesystem access.
+- Network restrictions.
+- Temporary workspaces.
+- Cleanup after execution.
+- Execution logging.
+
+The AI must never receive unrestricted access to the host machine.
+
+Do not expose production secrets to the sandbox.
+
+If Docker execution is unavailable in the deployed environment, provide an execution adapter that reports the limitation and supports a safe local or external runner.
+
+Never pretend that a sandbox executed successfully when it did not.
+
+## MODULE 12 — REPRODUCTION SCENARIO LIBRARY
+
+Create a library of controlled test scenarios.
+
+Initial scenarios:
+
+### INC-001 — API Timeout
+Potential cause: Slow downstream service.
+
+Expected investigation:
+Identify the service responsible for increased latency.
+
+### INC-002 — Database Connection Failure
+Potential cause: Connection pool exhaustion.
+
+Expected investigation:
+Correlate database connection metrics and error logs.
+
+### INC-003 — Memory Leak
+Potential cause: Unbounded memory growth.
+
+Expected investigation:
+Identify memory trends and the affected service.
+
+### INC-004 — High CPU Usage
+Potential cause: Resource-intensive workload.
+
+Expected investigation:
+Identify the affected process or service.
+
+### INC-005 — Payment Failure
+Potential cause: Payment-service error.
+
+Expected investigation:
+Trace failed payment requests.
+
+### INC-006 — Kafka Consumer Lag
+Potential cause: Consumer processing delay.
+
+Expected investigation:
+Identify queue and consumer behaviour.
+
+### INC-007 — Deployment Regression
+Potential cause: Recent code change.
+
+Expected investigation:
+Correlate deployment history and application failures.
+
+### INC-008 — Configuration Error
+Potential cause: Incorrect environment configuration.
+
+Expected investigation:
+Identify the configuration mismatch.
+
+Each scenario must contain:
+
+- Scenario ID.
+- Description.
+- Known ground-truth cause.
+- Expected symptoms.
+- Logs.
+- Metrics.
+- Traces, where applicable.
+- Reproduction instructions.
+- Expected remediation.
+- Expected recovery conditions.
+
+Create synthetic scenarios where necessary.
+
+Clearly label synthetic scenarios as test data.
+
+---
+
+# 7. AI REMEDIATION AND TESTING
+
+This is the third major stage of the workflow.
+
+## MODULE 13 — REMEDIATION ENGINE
+
+After identifying a supported root-cause hypothesis, generate a remediation proposal.
+
+Each proposal should include:
+
+- Remediation ID.
+- Incident ID.
+- Root-cause hypothesis.
+- Proposed correction.
+- Explanation.
+- Expected result.
+- Potential side effects.
+- Risk level.
+- Files affected, where applicable.
+- Test requirements.
+- Approval status.
+
+Possible remediation types:
+
+- Code correction.
+- Configuration correction.
+- Dependency correction.
+- Query optimisation.
+- Timeout adjustment.
+- Connection-pool correction.
+- Resource configuration.
+- Service-level corrective action.
+
+The AI must not produce a patch when the available evidence does not support one.
+
+In that situation, it should recommend further investigation.
+
+## MODULE 14 — PATCH REVIEW
+
+For code-related remediation, provide:
+
+- File path.
+- Original code.
+- Proposed code.
+- Diff view.
+- Lines changed.
+- Explanation of changes.
+- Risk assessment.
+- Associated tests.
+
+Use GitHub integration when configured.
+
+Provide repository connection status.
+
+Use least-privilege repository access.
+
+Prefer read-only access for investigation.
+
+Do not automatically merge changes.
+
+## MODULE 15 — TEST EXECUTION
+
+Implement controlled test execution.
+
+Support:
+
+- Unit tests.
+- Integration tests.
+- Regression tests.
+- API checks.
+- Service health checks.
+- Reproduction scenario tests.
+
+Each test result must contain:
+
+- Test ID.
+- Test name.
+- Test type.
+- Execution time.
+- Pass/fail result.
+- Error output.
+- Related remediation.
+- Execution environment.
+
+Display:
+
+- Total tests.
+- Passed tests.
+- Failed tests.
+- Skipped tests.
+- Test duration.
+- Failure details.
+
+Never mark tests as passed unless the test runner returns a successful result.
+
+## MODULE 16 — HUMAN APPROVAL
+
+Create an approval workflow.
+
+Approval should be required before:
+
+- Accepting generated patches.
+- Writing changes to connected repositories.
+- Performing external actions.
+- Modifying important configuration.
+
+Provide:
+
+- Review proposal.
+- Approve.
+- Reject.
+- Request changes.
+- Add comments.
+- View approval history.
+
+The initial product must not autonomously deploy fixes to production.
+
+---
+
+# 8. INDEPENDENT RECOVERY VERIFICATION
+
+This is the third core capability and must be implemented as a separate stage.
+
+## MODULE 17 — BEFORE-AND-AFTER COMPARISON
+
+Compare the application before and after remediation.
+
+Metrics may include:
+
+- Error rate.
+- Response latency.
+- Service availability.
+- Failed requests.
+- Database connections.
+- Relevant log events.
+- Test results.
+
+Display the comparison clearly.
+
+Use actual recorded values.
+
+If historical values are unavailable, display "Insufficient data".
+
+## MODULE 18 — RECOVERY VERIFICATION ENGINE
+
+After remediation testing, execute verification checks.
+
+The system must:
+
+1. Rerun the original failure scenario.
+2. Check whether the original failure still occurs.
+3. Check relevant service health.
+4. Run regression tests.
+5. Compare relevant metrics.
+6. Search for new critical failures.
+7. Evaluate the defined recovery conditions.
+8. Produce a final recovery result.
+
+### Recovery statuses
+
+**Resolved and Verified**
+
+All required verification conditions passed.
+
+**Partially Recovered**
+
+Some checks passed, but one or more required conditions remain unresolved.
+
+**Recovery Failed**
+
+Required recovery checks failed.
+
+**Regression Detected**
+
+The proposed correction introduced another failure.
+
+**Inconclusive**
+
+There is insufficient evidence to establish recovery.
+
+**Awaiting Approval**
+
+A required human decision has not been completed.
+
+Do not use a successful AI response as proof of recovery.
+
+Only actual verification results can establish recovery.
+
+## MODULE 19 — RECOVERY REPORT
+
+Generate a structured report containing:
+
+- Incident summary.
+- Original symptoms.
+- Affected services.
+- Investigation timeline.
+- Root-cause hypotheses.
+- Supporting evidence.
+- Contradictory evidence.
+- Reproduction result.
+- Proposed remediation.
+- Code changes.
+- Test results.
+- Before-and-after comparison.
+- Recovery verification.
+- Remaining risks.
+- Final status.
+
+Allow users to export reports.
+
+---
+
+# 9. SUPPORTING APPLICATION MODULES
+
+## MODULE 20 — INCIDENT HISTORY
+
+Provide:
+
+- Incident history.
+- Search.
+- Filtering.
+- Sorting.
+- Pagination.
+- Service filtering.
+- Severity filtering.
+- Status filtering.
+- Date filtering.
+- Incident comparison.
+
+Store historical investigations and their associated evidence.
+
+## MODULE 21 — SIMILAR INCIDENT DETECTION
+
+Compare new incidents with historical incidents using:
+
+- Error patterns.
+- Service names.
+- Log messages.
+- Trace information.
+- Metric patterns.
+- Deployment conditions.
+
+Show:
+- Similar incidents.
+- Similarity explanation.
+- Previous root causes.
+- Previous remediation.
+- Previous test results.
+
+Historical similarity must never be treated as proof that two incidents have the same cause.
+
+## MODULE 22 — SERVICE DEPENDENCY MAP
+
+Provide a service relationship view.
+
+Display:
+
+- Services.
+- Dependencies.
+- Request paths.
+- Failed components.
+- Degraded components.
+- Associated incidents.
+
+Use configured relationships or discovered telemetry.
+
+## MODULE 23 — INVESTIGATION TIMELINE
+
+Display a chronological event timeline.
+
+Include:
+
+- Incident detected.
+- Incident created.
+- Evidence collection started.
+- Logs retrieved.
+- Metrics retrieved.
+- Traces retrieved.
+- Hypotheses generated.
+- Reproduction started.
+- Failure reproduced.
+- Remediation proposed.
+- Approval requested.
+- Tests executed.
+- Recovery verified.
+
+Every event should have an actual timestamp and associated record.
+
+## MODULE 24 — NOTIFICATIONS
+
+Implement notifications for:
+
+- New incidents.
+- Critical incidents.
+- Investigation completion.
+- New root-cause hypotheses.
+- Failed reproduction.
+- Remediation proposal.
+- Approval requests.
+- Failed tests.
+- Recovery verification.
+- Regression detection.
+
+Provide an in-app notification centre.
+
+External email or messaging notifications should be implemented through configured providers only.
+
+## MODULE 25 — AUDIT HISTORY
+
+Record:
+
+- User activity.
+- Incident creation.
+- Status changes.
+- Evidence access.
+- Investigation steps.
+- Tool execution.
+- Remediation generation.
+- Approval decisions.
+- Test execution.
+- Recovery verification.
+- Integration changes.
+
+Audit records should be timestamped and associated with the user and relevant resource.
+
+---
+
+# 10. DATA SOURCES AND INTEGRATIONS
+
+Create an integration management module.
+
+The application should be designed to support the following technologies.
+
+## 10.1 OpenTelemetry
+
+Official documentation:
+
+https://opentelemetry.io/docs/
+
+Use OpenTelemetry-compatible telemetry for:
+
+- Logs.
+- Metrics.
+- Traces.
+
+The application should be able to receive or retrieve telemetry through configured collectors and endpoints.
+
+## 10.2 Prometheus
+
+Official documentation:
+
+https://prometheus.io/docs/
+
+Support Prometheus-compatible metrics queries.
+
+Possible metrics:
+
+- CPU usage.
+- Memory usage.
+- Request rate.
+- Error rate.
+- Latency.
+- Service availability.
+
+## 10.3 Docker
+
+Official documentation:
+
+https://docs.docker.com/
+
+Use Docker for isolated reproduction and testing where the execution environment permits it.
+
+## 10.4 GitHub
+
+Official website:
+
+https://github.com/
+
+Support authorised repository connections for:
+
+- Repository information.
+- Commit history.
+- Changed files.
+- Code references.
+- Patch review.
+- Pull-request preparation, where configured.
+
+Do not automatically merge pull requests.
+
+## 10.5 LogHub
+
+Repository:
+
+https://github.com/logpai/loghub
+
+Use appropriately reviewed public datasets for research and controlled log-analysis testing.
+
+## 10.6 OpenTelemetry Demo
+
+Documentation:
+
+https://opentelemetry.io/docs/demo/
+
+Use the demo environment as a potential source of realistic microservice telemetry and controlled failure scenarios.
+
+## 10.7 LitmusChaos
+
+Documentation:
+
+https://docs.litmuschaos.io/
+
+Design an optional integration for controlled fault injection and recovery checks.
+
+Do not run destructive experiments against production systems.
+
+## 10.8 Integration management interface
+
+For each integration display:
+
+- Integration name.
+- Description.
+- Connection status.
+- Configuration status.
+- Last successful connection.
+- Available capabilities.
+- Required permissions.
+- Error messages.
+- Disconnect option.
+
+Use statuses:
+
+- Connected.
+- Not connected.
+- Configuration required.
+- Authentication failed.
+- Unavailable.
+- Error.
+
+Never display "Connected" without a successful connection check.
+
+---
+
+# 11. AI ENGINEERING REQUIREMENTS
+
+Implement an AI provider abstraction.
+
+The system should not be permanently tied to one model provider.
+
+## 11.1 AI responsibilities
+
+The AI should:
+
+- Summarise incident context.
+- Analyse available evidence.
+- Generate root-cause hypotheses.
+- Rank hypotheses.
+- Explain evidence.
+- Identify contradictory evidence.
+- Request missing information.
+- Suggest reproduction scenarios.
+- Propose remediation.
+- Explain patches.
+- Summarise test results.
+- Explain recovery status.
+
+## 11.2 Structured AI outputs
+
+Use structured JSON responses for important application operations.
+
+For example, a root-cause result should contain:
+
+{
+  "incident_id": "INC-001",
+  "status": "investigation_complete",
+  "hypotheses": [
+    {
+      "title": "Database connection pool exhaustion",
+      "explanation": "Connection usage increased before the failures.",
+      "confidence": "high",
+      "supporting_evidence": [],
+      "contradictory_evidence": [],
+      "recommended_next_step": "Inspect connection pool configuration"
+    }
+  ],
+  "overall_result": "probable_root_cause_identified",
+  "limitations": []
+}
+
+Validate the returned structure before saving it.
+
+Handle:
+- Invalid JSON.
+- Missing fields.
+- Model timeouts.
+- API errors.
+- Rate limits.
+- Unsupported operations.
+- Insufficient evidence.
+
+Provide appropriate fallback behaviour.
+
+## 11.3 AI transparency
+
+Show users:
+
+- What the AI inspected.
+- Which evidence it used.
+- Which tools it executed.
+- What it could not access.
+- What assumptions it made.
+- What remains uncertain.
+
+Never fabricate a completed investigation.
+
+## 11.4 AI provider configuration
+
+Use environment variables for credentials.
+
+For example:
+
+AI_PROVIDER=
+AI_API_KEY=
+AI_MODEL=
+
+Never place secrets inside frontend source code.
+
+Never print credentials in logs.
+
+If no valid AI provider is configured, show an explicit configuration message.
+
+A sample investigation mode may be available, but it must be visibly labelled as sample or simulation data.
+
+---
+
+# 12. COMPLETE DATABASE DESIGN
+
+Use PostgreSQL as the proposed primary relational database.
+
+Design the database around the following entities.
+
+### Users
+- user_id
+- name
+- email
+- password_hash or external_auth_id
+- role
+- created_at
+- updated_at
+
+### Projects
+- project_id
+- project_name
+- description
+- owner_id
+- created_at
+
+### ProjectMembers
+- membership_id
+- project_id
+- user_id
+- role
+
+### Services
+- service_id
+- project_id
+- service_name
+- description
+- service_type
+- environment
+- health_status
+- created_at
+
+### ServiceDependencies
+- dependency_id
+- source_service_id
+- target_service_id
+- relationship_type
+
+### Integrations
+- integration_id
+- project_id
+- provider
+- configuration_reference
+- connection_status
+- last_checked_at
+
+### Incidents
+- incident_id
+- project_id
+- service_id
+- title
+- description
+- severity
+- status
+- source
+- assigned_user_id
+- detected_at
+- created_at
+- updated_at
+
+### Evidence
+- evidence_id
+- incident_id
+- source_type
+- source_reference
+- timestamp
+- content_reference
+- metadata
+
+### Hypotheses
+- hypothesis_id
+- incident_id
+- explanation
+- confidence_level
+- status
+- created_at
+
+### HypothesisEvidence
+- id
+- hypothesis_id
+- evidence_id
+- relationship_type
+
+### InvestigationSteps
+- step_id
+- incident_id
+- action
+- result
+- status
+- started_at
+- completed_at
+
+### ReproductionRuns
+- run_id
+- incident_id
+- environment
+- configuration
+- result
+- started_at
+- completed_at
+
+### RemediationProposals
+- remediation_id
+- incident_id
+- description
+- patch_reference
+- risk_level
+- approval_status
+- created_at
+
+### TestRuns
+- test_run_id
+- remediation_id
+- test_name
+- test_type
+- status
+- duration
+- output_reference
+
+### Verifications
+- verification_id
+- incident_id
+- result
+- verification_details
+- verified_at
+
+### Notifications
+- notification_id
+- user_id
+- type
+- message
+- read_status
+- created_at
+
+### AuditLogs
+- audit_id
+- user_id
+- action
+- resource_type
+- resource_id
+- timestamp
+- metadata
+
+Create appropriate:
+
+- Primary keys.
+- Foreign keys.
+- Indexes.
+- Unique constraints.
+- Validation rules.
+- Timestamps.
+- Data relationships.
+
+Use migrations rather than relying on automatic database recreation.
+
+Enforce project-level access restrictions.
+
+---
+
+# 13. BACKEND ARCHITECTURE
+
+Use Python and FastAPI as the recommended backend.
+
+Separate the backend into logical modules.
+
+Suggested structure:
+
+backend/
+  app/
+    main.py
+    config.py
+    database.py
+    models/
+    schemas/
+    api/
+      auth.py
+      users.py
+      projects.py
+      services.py
+      incidents.py
+      evidence.py
+      investigations.py
+      reproductions.py
+      remediations.py
+      tests.py
+      verifications.py
+      integrations.py
+      notifications.py
+      audit.py
+    services/
+      incident_service.py
+      log_service.py
+      metrics_service.py
+      trace_service.py
+      correlation_service.py
+      investigation_service.py
+      hypothesis_service.py
+      reproduction_service.py
+      remediation_service.py
+      test_service.py
+      verification_service.py
+      report_service.py
+    agents/
+      orchestrator.py
+      log_analyser.py
+      metrics_analyser.py
+      trace_analyser.py
+      root_cause_agent.py
+      remediation_agent.py
+      verification_agent.py
+    integrations/
+      opentelemetry.py
+      prometheus.py
+      github.py
+      docker.py
+    security/
+      permissions.py
+      authentication.py
+      sandbox_policy.py
+    tests/
+
+Create proper API endpoints for all major modules.
+
+Potential endpoints:
+
+Authentication:
+- POST /api/auth/register
+- POST /api/auth/login
+- POST /api/auth/logout
+- GET /api/auth/me
+
+Projects:
+- GET /api/projects
+- POST /api/projects
+- GET /api/projects/{project_id}
+- PATCH /api/projects/{project_id}
+- DELETE /api/projects/{project_id}
+
+Services:
+- GET /api/projects/{project_id}/services
+- POST /api/projects/{project_id}/services
+- GET /api/services/{service_id}
+- PATCH /api/services/{service_id}
+
+Incidents:
+- GET /api/incidents
+- POST /api/incidents
+- GET /api/incidents/{incident_id}
+- PATCH /api/incidents/{incident_id}
+- POST /api/incidents/{incident_id}/assign
+- POST /api/incidents/{incident_id}/investigate
+
+Evidence:
+- GET /api/incidents/{incident_id}/evidence
+- POST /api/incidents/{incident_id}/evidence
+
+Investigation:
+- POST /api/incidents/{incident_id}/investigation/start
+- GET /api/incidents/{incident_id}/investigation
+- GET /api/incidents/{incident_id}/hypotheses
+
+Reproduction:
+- POST /api/incidents/{incident_id}/reproduction
+- GET /api/incidents/{incident_id}/reproduction
+
+Remediation:
+- POST /api/incidents/{incident_id}/remediation
+- GET /api/incidents/{incident_id}/remediation
+- POST /api/remediation/{remediation_id}/approve
+- POST /api/remediation/{remediation_id}/reject
+
+Tests:
+- POST /api/remediation/{remediation_id}/tests
+- GET /api/remediation/{remediation_id}/tests
+
+Verification:
+- POST /api/incidents/{incident_id}/verification
+- GET /api/incidents/{incident_id}/verification
+
+Reports:
+- GET /api/incidents/{incident_id}/report
+- GET /api/incidents/{incident_id}/report/export
+
+Integrations:
+- GET /api/integrations
+- POST /api/integrations
+- POST /api/integrations/{integration_id}/test
+- DELETE /api/integrations/{integration_id}
+
+Audit:
+- GET /api/audit
+
+These are proposed API contracts. Implement appropriate validation, authentication, authorisation, error handling and response schemas.
+
+---
+
+# 14. FRONTEND APPLICATION STRUCTURE
+
+Use:
+
+- React.
+- Vite.
+- TypeScript.
+- Tailwind CSS.
+- A maintainable component architecture.
+
+Suggested structure:
+
+frontend/
+  src/
+    app/
+    components/
+    layouts/
+    pages/
+      Login/
+      Register/
+      Dashboard/
+      Projects/
+      Services/
+      Incidents/
+      Investigation/
+      Evidence/
+      Reproduction/
+      Remediation/
+      Testing/
+      Verification/
+      Reports/
+      Integrations/
+      Notifications/
+      Settings/
+      Admin/
+    features/
+      auth/
+      projects/
+      services/
+      incidents/
+      investigation/
+      telemetry/
+      reproduction/
+      remediation/
+      verification/
+      reports/
+    hooks/
+    services/
+    api/
+    types/
+    utils/
+
+Create:
+
+- Reusable components.
+- API client functions.
+- Typed API responses.
+- Protected routes.
+- Role-aware navigation.
+- Form validation.
+- Loading states.
+- Empty states.
+- Error states.
+- Success messages.
+- Confirmation dialogs.
+- Pagination.
+- Search and filtering.
+
+Do not place all application logic inside one component.
+
+---
+
+# 15. REQUIRED APPLICATION PAGES
+
+Implement all of the following pages.
+
+1. Login.
+2. Registration.
+3. Password reset.
+4. Main dashboard.
+5. Project list.
+6. Project details.
+7. Project creation and editing.
+8. Service list.
+9. Service details.
+10. Service registration.
+11. Service dependency view.
+12. Incident list.
+13. Incident creation.
+14. Incident details.
+15. Incident investigation workspace.
+16. Log explorer.
+17. Metrics explorer.
+18. Trace explorer.
+19. Deployment history.
+20. Root-cause hypotheses.
+21. Evidence viewer.
+22. Reproduction workspace.
+23. Sandbox execution history.
+24. Remediation proposals.
+25. Patch review.
+26. Test execution.
+27. Test results.
+28. Recovery verification.
+29. Before-and-after comparison.
+30. Incident report.
+31. Similar incidents.
+32. Incident timeline.
+33. Notifications.
+34. Integrations.
+35. User profile.
+36. Team management.
+37. Audit history.
+38. Administrator settings.
+39. Application settings.
+
+All pages must be connected to the correct data and workflow.
+
+Do not create dead-end pages or buttons that do nothing.
+
+---
+
+# 16. SAMPLE DATA AND INITIAL APPLICATION EXPERIENCE
+
+The application must not look empty when first opened.
+
+Create a clearly labelled sample workspace containing realistic synthetic data.
+
+Create sample users for each role:
+
+- Administrator.
+- Engineering Manager.
+- Backend Developer.
+- DevOps Engineer.
+
+Create a sample project:
+
+**Project:** ShopFlow Commerce Platform.
+
+Create sample services:
+
+1. Frontend.
+2. API Gateway.
+3. Authentication Service.
+4. Product Service.
+5. Order Service.
+6. Payment Service.
+7. Database.
+8. Notification Service.
+
+Create sample incidents based on the eight scenarios in this prompt.
+
+Populate:
+
+- Logs.
+- Metrics.
+- Traces.
+- Deployment records.
+- Investigation timelines.
+- Root-cause hypotheses.
+- Reproduction attempts.
+- Remediation proposals.
+- Test results.
+- Recovery verification records.
+
+Use consistent timestamps and relationships.
+
+The sample incidents must have believable evidence that matches their stated root causes.
+
+For example:
+
+A database connection pool incident should show:
+- Increasing database connections.
+- Connection acquisition errors.
+- Related application latency.
+- Relevant trace failures.
+- A plausible deployment or configuration history.
+
+Do not generate unrelated evidence simply to fill a dashboard.
+
+## Sample-data rules
+
+Clearly mark the workspace and records as:
+
+**SAMPLE DATA — NOT LIVE PRODUCTION TELEMETRY**
+
+Never represent sample records as actual customer incidents.
+
+Use persistent seed data so refreshing the application does not randomly change its state.
+
+Provide a way to reset the sample workspace.
+
+---
+
+# 17. DATA MODE AND INTEGRATION TRANSPARENCY
+
+Implement two clearly distinguished modes.
+
+## Mode A — Connected Mode
+
+Used when real integrations and credentials are configured.
+
+In this mode:
+- Retrieve actual telemetry.
+- Retrieve actual repository information.
+- Execute authorised real tests.
+- Save actual investigation results.
+- Show real connection status.
+- Report real execution results.
+
+## Mode B — Sample Workspace
+
+Used when external integrations have not been configured.
+
+In this mode:
+- Use persistent synthetic incident data.
+- Use predefined controlled scenarios.
+- Demonstrate the complete application workflow.
+- Clearly identify simulated execution.
+- Never claim a real Docker run occurred if it did not.
+- Never claim live monitoring is connected if it is not.
+- Never claim a real repository patch was created if it was not.
+
+The application must make the current mode visible.
+
+Provide an integration setup guide explaining how to switch from sample mode to connected mode.
+
+Do not use fake integrations that always return "Connected".
+
+---
+
+# 18. ERROR HANDLING AND RELIABILITY
+
+The application must handle:
+
+- API errors.
+- Network interruptions.
+- Database errors.
+- Invalid data.
+- Missing telemetry.
+- AI provider errors.
+- AI timeouts.
+- Invalid AI output.
+- Integration authentication failures.
+- Sandbox execution failures.
+- Test execution failures.
+- Permission errors.
+- Duplicate requests.
+
+Use:
+
+- Appropriate HTTP status codes.
+- Structured error responses.
+- Backend logging.
+- Frontend error messages.
+- Retry policies where safe.
+- Request validation.
+- Timeouts.
+- Idempotency for operations that may be retried.
+
+Do not silently swallow errors.
+
+Do not show success messages after failed operations.
+
+Do not allow the frontend to assume that an API operation succeeded merely because a request was sent.
+
+---
+
+# 19. SECURITY REQUIREMENTS
+
+Security must be built into the architecture.
+
+Implement:
+
+1. Secure authentication.
+2. Role-based access control.
+3. Project-level authorisation.
+4. Password hashing.
+5. Secure session or token handling.
+6. Environment-based secrets.
+7. Credential redaction.
+8. Restricted integration scopes.
+9. Sandbox isolation.
+10. Execution timeouts.
+11. Resource limits.
+12. Command allowlisting.
+13. Audit logs.
+14. Input validation.
+15. Output validation.
+16. Secure error handling.
+17. Rate limiting for sensitive endpoints.
+18. Protection against unauthorised repository writes.
+
+Never:
+
+- Expose API keys in frontend JavaScript.
+- Store plaintext passwords.
+- Give an AI agent unrestricted shell access.
+- Expose production secrets to test containers.
+- Automatically deploy AI-generated fixes.
+- Claim an action occurred when it did not.
+
+---
+
+# 20. APPLICATION SETTINGS
+
+Create settings for:
+
+### Account
+- Name.
+- Email.
+- Password.
+- Profile details.
+
+### Team
+- Members.
+- Roles.
+- Invitations.
+- Access permissions.
+
+### Project
+- Project configuration.
+- Services.
+- Environments.
+- Incident preferences.
+
+### AI configuration
+- Provider.
+- Model.
+- API configuration status.
+- Usage limits.
+- Investigation limits.
+
+### Integrations
+- OpenTelemetry.
+- Prometheus.
+- GitHub.
+- Docker or execution runner.
+
+### Execution safety
+- Maximum execution duration.
+- CPU and memory limits.
+- Allowed commands.
+- Network access policy.
+- Approval requirements.
+
+### Notifications
+- In-app notifications.
+- Email settings, if configured.
+
+---
+
+# 21. REQUIRED TECHNICAL IMPLEMENTATION STANDARDS
+
+The application must:
+
+- Use a modular architecture.
+- Use TypeScript types.
+- Use validated backend schemas.
+- Use a real database structure.
+- Use API-driven frontend functionality.
+- Use reusable components.
+- Use proper loading and error states.
+- Use protected routes.
+- Enforce permissions on the server.
+- Persist user and project data.
+- Persist investigation results.
+- Preserve incident history.
+- Handle missing data.
+- Separate sample data from connected data.
+- Keep AI reasoning separate from command execution.
+- Keep remediation separate from recovery verification.
+
+Do not create a single frontend-only implementation pretending to be a full-stack application.
+
+If the environment cannot provision a particular external service, implement the correct integration interface and document the exact configuration required.
+
+---
+
+# 22. REQUIRED TESTING
+
+Create tests for the important application workflows.
+
+## Authentication tests
+- Registration.
+- Login.
+- Logout.
+- Protected routes.
+- Invalid credentials.
+- Role permissions.
+
+## Project tests
+- Create project.
+- Update project.
+- Add member.
+- Restrict unauthorised access.
+
+## Incident tests
+- Create incident.
+- Update severity.
+- Assign owner.
+- Change status.
+- Retrieve incident evidence.
+
+## Investigation tests
+- Start investigation.
+- Retrieve evidence.
+- Generate hypotheses.
+- Handle missing telemetry.
+- Handle invalid AI responses.
+
+## Reproduction tests
+- Start reproduction.
+- Capture execution results.
+- Handle failed execution.
+- Handle timeouts.
+
+## Remediation tests
+- Generate proposal.
+- Approve proposal.
+- Reject proposal.
+- Enforce approval requirements.
+
+## Testing tests
+- Execute tests.
+- Store results.
+- Handle failures.
+- Prevent false success states.
+
+## Verification tests
+- Verify successful recovery.
+- Detect partial recovery.
+- Detect regression.
+- Report inconclusive outcomes.
+
+## Security tests
+- Restrict unauthorised project access.
+- Restrict role permissions.
+- Prevent unauthorised execution.
+- Protect secret values.
+
+---
+
+# 23. REQUIRED IMPLEMENTATION ORDER
+
+Build the application in the following order.
+
+### Phase 1 — Foundation
+
+- Project setup.
+- Frontend structure.
+- Backend structure.
+- Database configuration.
+- Authentication.
+- Roles and permissions.
+- API client.
+
+### Phase 2 — Core management
+
+- Projects.
+- Teams.
+- Services.
+- Incident creation.
+- Incident history.
+
+### Phase 3 — Evidence and telemetry
+
+- Log ingestion.
+- Metrics ingestion.
+- Trace ingestion.
+- Deployment history.
+- Evidence storage.
+- Correlation.
+
+### Phase 4 — AI investigation
+
+- Investigation orchestration.
+- Log analysis.
+- Metrics analysis.
+- Trace analysis.
+- Root-cause hypotheses.
+- Evidence-linked reports.
+
+### Phase 5 — Reproduction
+
+- Reproduction scenarios.
+- Sandbox manager.
+- Controlled execution.
+- Execution history.
+
+### Phase 6 — Remediation and testing
+
+- Remediation proposals.
+- Patch review.
+- Human approval.
+- Test execution.
+- Test result storage.
+
+### Phase 7 — Recovery verification
+
+- Before-and-after comparison.
+- Recovery checks.
+- Regression detection.
+- Final incident reports.
+
+### Phase 8 — Supporting functionality
+
+- Similar incidents.
+- Notifications.
+- Audit logs.
+- Integrations.
+- Settings.
+- Export functionality.
+
+### Phase 9 — Quality assurance
+
+- End-to-end tests.
+- Security checks.
+- API validation.
+- Error handling.
+- Persistence checks.
+- Workflow validation.
+
+Do not skip a phase and leave incomplete functionality disguised as a completed feature.
+
+---
+
+# 24. DEFINITION OF DONE
+
+The application is considered functionally complete only when the following workflows work.
+
+## Workflow A — New project
+
+1. User registers.
+2. User logs in.
+3. User creates a project.
+4. User registers services.
+5. User invites team members.
+6. The correct roles and permissions are applied.
+
+## Workflow B — Incident investigation
+
+1. User creates an incident.
+2. Incident is saved.
+3. User starts an investigation.
+4. Evidence is retrieved.
+5. Logs, metrics and traces are analysed where available.
+6. Hypotheses are generated.
+7. Supporting and contradictory evidence are displayed.
+8. Investigation result is saved.
+
+## Workflow C — Failure reproduction
+
+1. User opens an incident.
+2. User starts reproduction.
+3. An isolated environment is prepared where supported.
+4. A controlled scenario runs.
+5. Execution results are captured.
+6. Reproduction status is saved.
+
+## Workflow D — Remediation
+
+1. A supported root-cause hypothesis is selected.
+2. AI proposes a remediation.
+3. User reviews the proposal.
+4. Proposed changes are displayed.
+5. User approves or rejects.
+6. Approved changes are tested in the controlled environment.
+
+## Workflow E — Recovery verification
+
+1. Original failure scenario is rerun.
+2. Relevant health checks execute.
+3. Regression tests run.
+4. Before-and-after information is compared.
+5. Verification result is calculated from actual checks.
+6. Incident status is updated correctly.
+7. Final report is generated.
+
+## Workflow F — History and audit
+
+1. User opens incident history.
+2. Previous investigations are visible.
+3. Reports are accessible.
+4. Important actions are recorded.
+5. Users see only the data they are authorised to access.
+
+---
+
+# 25. FINAL INSTRUCTIONS TO GOOGLE AI STUDIO
+
+Build IncidentPilot AI as a complete, connected application.
+
+Do not stop after generating a homepage.
+
+Do not generate only a dashboard.
+
+Do not create a static design demonstration.
+
+Do not leave the core features as empty placeholders.
+
+Do not create buttons that have no action.
+
+Do not show fake integration success.
+
+Do not present synthetic information as live production information.
+
+Do not claim that a patch was tested when it was not.
+
+Do not claim that recovery was verified when it was not.
+
+Do not allow the AI to execute unrestricted commands.
+
+Do not automatically deploy generated fixes.
+
+Do not omit any of the product's three core capabilities.
+
+The application must include:
+
+1. Evidence-based incident investigation.
+2. Reproducible and controlled remediation.
+3. Independent recovery verification.
+
+Every major feature must have:
+
+- A working frontend page.
+- A backend endpoint or service.
+- A defined data model.
+- Correct validation.
+- Appropriate permissions.
+- Loading states.
+- Error states.
+- Persistent results.
+- A meaningful user workflow.
+
+Use persistent synthetic sample data to make the application immediately understandable and testable before external integrations are configured.
+
+Clearly separate sample mode from connected mode.
+
+Create an implementation summary after development that identifies:
+
+- Completed modules.
+- Working workflows.
+- Implemented API endpoints.
+- Database tables.
+- Configured integrations.
+- Integrations awaiting credentials.
+- Tests executed.
+- Tests passed.
+- Known limitations.
+- Remaining work.
+
+Do not mark an item complete merely because its page or button exists.
+
+**The final deliverable must be a complete functional IncidentPilot AI application, ready for the subsequent UI/UX design and styling enhancement phase.**
+
+The separate UI/UX prompt will be provided later. Keep the application structure modular and preserve all functionality when applying that later design.

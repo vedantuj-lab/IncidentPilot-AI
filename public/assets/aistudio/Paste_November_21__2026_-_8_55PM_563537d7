@@ -1,0 +1,1355 @@
+# INCIDENTPILOT AI
+## COMPLETE APPLICATION REDESIGN AND FEATURE CONSOLIDATION PROMPT
+
+You are modifying the existing IncidentPilot AI application.
+
+I have reviewed the current website and identified several problems:
+
+1. There are too many features under each login.
+2. Related features are unnecessarily separated.
+3. It is difficult to understand the most important functionality.
+4. The dashboards and individual feature pages look generic.
+5. Different roles do not feel sufficiently different visually.
+6. Data needs to remain synchronized across all roles.
+7. The application needs to be easier to explain in a five-minute hackathon demonstration.
+
+Your task is to redesign and improve the existing application while preserving its main functionality.
+
+IMPORTANT:
+
+Do not start a completely new project.
+
+Do not remove important functionality.
+
+Do not simply hide existing sidebar items.
+
+Combine related functionality into fewer, more comprehensive feature modules.
+
+Preserve the existing backend, database, authentication architecture, and working integrations wherever possible.
+
+Implement the updated architecture throughout the application.
+
+==================================================
+1. PRODUCT IDENTITY
+==================================================
+
+Product: IncidentPilot AI
+
+Tagline:
+
+"Find the Cause. Reproduce the Failure. Verify the Recovery."
+
+Description:
+
+IncidentPilot AI is an AI-assisted incident investigation and recovery-verification platform that helps engineering teams investigate software failures, identify evidence-backed root causes, reproduce incidents in controlled environments, recommend remediation, execute tests, and independently verify service recovery.
+
+The product must retain three main capabilities:
+
+1. Evidence-based incident investigation.
+2. Controlled failure reproduction and remediation.
+3. Independent recovery verification.
+
+The application should look like a professional enterprise SaaS product.
+
+==================================================
+2. FINAL LOGIN ARCHITECTURE — EXACTLY THREE PORTALS
+==================================================
+
+Replace the existing four-login structure with exactly THREE login portals.
+
+PORTAL 1: ADMIN
+
+Responsible for platform administration, users, permissions, workspaces, integrations, and system configuration.
+
+PORTAL 2: ENGINEERING MANAGER
+
+Responsible for engineering team management, incident coordination, investigation progress, performance, and recovery oversight.
+
+PORTAL 3: ENGINEER
+
+A combined technical portal for Backend Developers, DevOps Engineers, and SRE responsibilities.
+
+It combines the existing Backend Developer and DevOps Engineer portals.
+
+The Engineer portal must include the important technical capabilities of both previous roles.
+
+IMPORTANT:
+
+Do not create a fourth login.
+
+Do not maintain separate Backend Developer and DevOps Engineer dashboards.
+
+Use one unified Engineer login.
+
+However, retain appropriate internal permissions for different technical actions where necessary.
+
+For example:
+- Some users may be authorized to review code changes.
+- Some users may be authorized to run infrastructure simulations.
+- Some users may be authorized to approve deployments.
+
+These permissions must be managed securely without creating additional login portals.
+
+==================================================
+3. REQUIRED USER JOURNEY
+==================================================
+
+The website must follow this exact navigation flow:
+
+1. Public Landing Page.
+2. Login Selection Dashboard.
+3. Selected Role Login Page.
+4. Role-Specific Dashboard.
+5. Role-Specific Features.
+
+Example:
+
+Landing Page
+→ Get Started
+→ Select Engineer
+→ Engineer Login
+→ Engineer Dashboard
+→ AI Investigation.
+
+Another example:
+
+Landing Page
+→ Get Started
+→ Select Engineering Manager
+→ Manager Login
+→ Manager Dashboard
+→ Incident Control.
+
+The landing page must always open first for unauthenticated visitors.
+
+After login, redirect users to their correct dashboard.
+
+After logout, return users to the landing page.
+
+Protect all authenticated routes.
+
+==================================================
+4. LOGIN 1 — ADMIN PORTAL
+==================================================
+
+Role: Platform Administrator.
+
+Visual identity:
+
+- Charcoal.
+- Deep Purple.
+- Gold.
+- Burgundy.
+- Graphite.
+
+Use an elegant enterprise technology operations background image.
+
+Do not reuse the background image from other portals.
+
+ADMIN SIDEBAR — FIVE MAIN FEATURES:
+
+1. Platform Overview
+2. User & Access Management
+3. Organization & Workspace Management
+4. Integrations & System Health
+5. Security, Audit & Reports
+
+Each feature must combine related functions.
+
+FEATURE 1: PLATFORM OVERVIEW
+
+Combine:
+- Admin dashboard.
+- Platform statistics.
+- User statistics.
+- Organization statistics.
+- Workspace statistics.
+- Incident statistics.
+- System activity.
+- AI usage overview.
+
+Display:
+- Total users.
+- Active users.
+- Organizations.
+- Workspaces.
+- Total incidents.
+- Open incidents.
+- Resolved incidents.
+- Active integrations.
+- System availability.
+- Recent platform activity.
+- Critical system alerts.
+
+Include interactive charts and relevant activity tables.
+
+FEATURE 2: USER & ACCESS MANAGEMENT
+
+Combine:
+- User Management.
+- Role & Permissions.
+- Account Management.
+- Access Control.
+
+Functions:
+- View users.
+- Search users.
+- Create users.
+- Edit user details.
+- Activate/deactivate accounts.
+- Assign roles.
+- Manage permissions.
+- View login history.
+- View user activity.
+
+Show exactly three primary portal roles:
+- Admin.
+- Engineering Manager.
+- Engineer.
+
+Do not create additional login portals.
+
+FEATURE 3: ORGANIZATION & WORKSPACE MANAGEMENT
+
+Combine:
+- Organization Management.
+- Workspace Management.
+- Project Management.
+- Team/Workspace Assignment.
+
+Functions:
+- Create organizations.
+- Edit organizations.
+- Create workspaces.
+- Assign users.
+- Manage workspace membership.
+- View workspace incidents.
+- View workspace services.
+- Monitor workspace activity.
+
+FEATURE 4: INTEGRATIONS & SYSTEM HEALTH
+
+Combine:
+- Integration Management.
+- System Health.
+- API Monitoring.
+- AI Configuration.
+- Infrastructure Connection Status.
+
+Supported integration categories:
+- OpenTelemetry.
+- Prometheus.
+- GitHub.
+- Docker.
+- Other supported integrations.
+
+Display actual integration statuses:
+- Connected.
+- Disconnected.
+- Configuration Required.
+- Error.
+
+Include:
+- API response time.
+- Backend health.
+- Database health.
+- Background job status.
+- AI provider status.
+- Integration failures.
+
+Never display an integration as connected unless the connection has actually been verified.
+
+FEATURE 5: SECURITY, AUDIT & REPORTS
+
+Combine:
+- Security & Access.
+- Audit Logs.
+- Usage & Billing.
+- System Reports.
+- Administrative Activity.
+
+Functions:
+- View login events.
+- View failed authentication attempts.
+- View permission changes.
+- View important administrative actions.
+- Review security alerts.
+- View usage statistics.
+- Generate platform reports.
+- Export reports.
+
+==================================================
+5. LOGIN 2 — ENGINEERING MANAGER PORTAL
+==================================================
+
+Role: Engineering Manager / Technical Lead.
+
+Visual identity:
+
+- Deep Navy.
+- Emerald.
+- Teal.
+- Amber.
+- Slate Grey.
+
+Use a unique, realistic engineering-team collaboration background.
+
+Do not reuse the Admin background.
+
+MANAGER SIDEBAR — FIVE MAIN FEATURES:
+
+1. Manager Overview
+2. Incident Control
+3. Team & Assignment Management
+4. Investigation & Recovery Reports
+5. Reliability & Performance Analytics
+
+FEATURE 1: MANAGER OVERVIEW
+
+Combine:
+- Manager dashboard.
+- Incident overview.
+- Incident statistics.
+- Team activity.
+- Recovery statistics.
+- Critical alerts.
+
+Display:
+- Total incidents.
+- Open incidents.
+- Critical incidents.
+- Investigating incidents.
+- Resolved incidents.
+- Average resolution time.
+- Recovery verification rate.
+- Incidents awaiting approval.
+- Team workload.
+- SLA status.
+
+FEATURE 2: INCIDENT CONTROL
+
+Combine:
+- Incident Overview.
+- Incident Assignments.
+- Incident Timeline.
+- Incident Priorities.
+- Incident Status Management.
+
+Functions:
+- View all authorized workspace incidents.
+- Search incidents.
+- Filter by severity.
+- Filter by status.
+- Filter by service.
+- Assign incidents.
+- Change ownership.
+- Update priority.
+- Set deadlines.
+- View incident timelines.
+- Monitor progress.
+
+When a manager changes an incident assignment or priority, the change must immediately appear in the Engineer portal.
+
+FEATURE 3: TEAM & ASSIGNMENT MANAGEMENT
+
+Combine:
+- Team Management.
+- Team Activity.
+- Workload Monitoring.
+- Assignment Tracking.
+
+Functions:
+- View team members.
+- View assigned incidents.
+- Assign engineers.
+- Track individual workloads.
+- View investigation progress.
+- View pending tasks.
+- View team activity.
+
+FEATURE 4: INVESTIGATION & RECOVERY REPORTS
+
+Combine:
+- Investigation Progress.
+- Root Cause Reports.
+- Recovery Verification.
+- Incident Reports.
+- Investigation History.
+
+Functions:
+- View AI-generated root-cause hypotheses.
+- Review supporting evidence.
+- Review contradictory evidence.
+- View investigation confidence.
+- View reproduction results.
+- Review proposed remediation.
+- View test results.
+- View recovery verification.
+- Export investigation reports.
+
+Show the distinction between:
+- Observed facts.
+- AI hypotheses.
+- Proposed fixes.
+- Executed tests.
+- Verified recovery.
+
+Never display an unverified hypothesis as a confirmed root cause.
+
+FEATURE 5: RELIABILITY & PERFORMANCE ANALYTICS
+
+Combine:
+- Service Reliability.
+- Performance Analytics.
+- SLA Monitoring.
+- Incident Trends.
+- Team Performance.
+
+Functions:
+- Incident frequency.
+- MTTR.
+- Resolution rates.
+- Severity distribution.
+- Service availability.
+- Recovery trends.
+- Team workload.
+- SLA compliance.
+- Recurring incidents.
+
+All charts must be based on actual shared application records.
+
+==================================================
+6. LOGIN 3 — ENGINEER PORTAL
+==================================================
+
+Role: Backend Developer + DevOps Engineer + SRE.
+
+This portal combines the two previous technical portals.
+
+Visual identity:
+
+- Midnight Purple.
+- Graphite.
+- Cyan.
+- Emerald.
+- Neon Green.
+- Steel Grey.
+
+Use a unique, realistic background image showing a software developer working with code, terminals, and infrastructure monitoring screens.
+
+Do not reuse images from Admin or Manager.
+
+ENGINEER SIDEBAR — SIX MAIN FEATURES:
+
+1. Engineer Overview
+2. Incident Workspace
+3. Observability
+4. AI Investigation
+5. Reproduction Lab
+6. Infrastructure, Fix & Recovery
+
+These six features must cover the important capabilities of both the old Backend Developer and DevOps Engineer portals.
+
+FEATURE 1: ENGINEER OVERVIEW
+
+Combine:
+- Developer Overview.
+- DevOps Overview.
+- My Assigned Incidents.
+- Infrastructure Alerts.
+- Engineering Activity.
+
+Display:
+- Assigned incidents.
+- Critical errors.
+- Active investigations.
+- Healthy services.
+- Degraded services.
+- Unavailable services.
+- Active deployments.
+- Failed deployments.
+- Pending fixes.
+- Tests executed.
+- Recovery verification status.
+- Recent activity.
+
+Allow engineers to quickly open their assigned work.
+
+FEATURE 2: INCIDENT WORKSPACE
+
+Combine:
+- My Assigned Incidents.
+- Error Investigation.
+- Incident Monitoring.
+- Incident Details.
+- Incident Timeline.
+- Investigation History.
+
+Functions:
+- View assigned incidents.
+- View incident severity.
+- View affected service.
+- View timestamps.
+- View incident descriptions.
+- Inspect incident timelines.
+- Review previous investigation activity.
+- Update investigation status.
+- Add investigation notes.
+- Link evidence to an incident.
+
+FEATURE 3: OBSERVABILITY
+
+Combine:
+- Log Explorer.
+- Trace Explorer.
+- Infrastructure Logs.
+- Metrics Explorer.
+- Service Health.
+
+Functions:
+
+LOGS:
+- Search logs.
+- Filter by service.
+- Filter by severity.
+- Filter by timestamp.
+- Inspect error messages.
+- Display correlated events.
+
+TRACES:
+- View request traces.
+- Inspect trace timelines.
+- View service-to-service requests.
+- Identify failed spans.
+- Identify slow operations.
+
+METRICS:
+- CPU.
+- Memory.
+- Latency.
+- Throughput.
+- Error rate.
+- Network usage.
+
+SERVICE HEALTH:
+- View monitored services.
+- View health checks.
+- View availability.
+- Identify degraded services.
+
+Allow engineers to switch between Logs, Traces, Metrics, and Service Health inside the same Observability feature.
+
+FEATURE 4: AI INVESTIGATION
+
+Combine:
+- Root Cause Analysis.
+- Code Change Correlation.
+- Deployment Correlation.
+- AI Hypotheses.
+- Evidence Analysis.
+
+Functions:
+- Analyze incident evidence.
+- Identify possible root causes.
+- Display supporting evidence.
+- Display contradictory evidence.
+- Link relevant logs.
+- Link relevant traces.
+- Link deployment events.
+- Link related code changes.
+- Show investigation confidence.
+- Display missing evidence.
+
+Provide a clear investigation summary.
+
+Do not invent evidence.
+
+If the evidence is insufficient, display "Inconclusive — More Evidence Required".
+
+FEATURE 5: REPRODUCTION LAB
+
+Combine:
+- Failure Reproduction.
+- Debugging Workspace.
+- Failure Simulation.
+- Test Environment.
+
+Functions:
+- Select an incident.
+- Select a reproduction scenario.
+- Configure inputs.
+- Run a controlled reproduction.
+- Display execution logs.
+- Show reproduction results.
+- Display debugging information.
+- Record the reproduction outcome.
+
+Supported scenarios should include:
+- API timeout.
+- Database connection failure.
+- Memory leak.
+- High CPU.
+- Payment service failure.
+- Kafka consumer lag.
+- Deployment regression.
+- Configuration error.
+- Container restart loop.
+- Database lock contention.
+
+Any failure simulation must run in a controlled environment.
+
+Never execute destructive actions against production services without explicit authorization and safeguards.
+
+FEATURE 6: INFRASTRUCTURE, FIX & RECOVERY
+
+Combine:
+- Infrastructure Monitoring.
+- Deployment Monitoring.
+- Deployment History.
+- Service Dependencies.
+- Container Monitoring.
+- Remediation Suggestions.
+- Code Review.
+- Test Execution.
+- Regression Testing.
+- Recovery Verification.
+
+Organize this feature into internal tabs:
+
+TAB A — Infrastructure
+
+- CPU and memory.
+- Disk and network.
+- Container health.
+- Service status.
+- Infrastructure alerts.
+
+TAB B — Deployments & Dependencies
+
+- Deployment history.
+- Deployment status.
+- Version information.
+- Commit references.
+- Service dependency map.
+- Related incident timelines.
+
+TAB C — Proposed Fixes
+
+- AI-generated remediation suggestions.
+- Explanation of suggested fixes.
+- Affected files.
+- Before-and-after code differences where supported.
+- Risk information.
+- Human approval.
+
+TAB D — Testing
+
+- Unit tests.
+- Integration tests.
+- Regression tests.
+- Test execution logs.
+- Pass/fail results.
+
+TAB E — Recovery Verification
+
+- Service health checks.
+- Original failure scenario rerun.
+- Before-and-after metrics.
+- Regression results.
+- Verification status.
+
+Recovery statuses:
+- Not Started.
+- In Progress.
+- Passed.
+- Failed.
+- Inconclusive.
+
+Only display "Recovery Verified" when the required verification checks actually pass.
+
+==================================================
+7. SHARED DATA ARCHITECTURE — EXTREMELY IMPORTANT
+==================================================
+
+All three portals must use the same underlying database and shared application data.
+
+Do not create separate copies of incidents, services, deployments, or investigations for each login.
+
+There must be ONE SOURCE OF TRUTH.
+
+All records must have proper IDs and relationships.
+
+Important shared entities:
+
+- Users.
+- Organizations.
+- Workspaces.
+- Services.
+- Incidents.
+- Incident Assignments.
+- Logs.
+- Traces.
+- Metrics.
+- Deployments.
+- Code Changes.
+- Root Cause Hypotheses.
+- Evidence Records.
+- Reproduction Runs.
+- Remediation Proposals.
+- Code Reviews.
+- Test Executions.
+- Recovery Verifications.
+- Notifications.
+- Audit Events.
+
+Every record must be linked to the correct organization and workspace where applicable.
+
+ROLE-SPECIFIC VIEWS:
+
+Admin:
+Sees authorized platform-wide information.
+
+Engineering Manager:
+Sees team, workspace, and incident-management information.
+
+Engineer:
+Sees assigned technical work and the infrastructure/investigation information they are authorized to access.
+
+The data is shared, but the views and permissions are different.
+
+==================================================
+8. REAL-TIME SYNCHRONIZATION BETWEEN FEATURES
+==================================================
+
+Changes made in one feature must appear in every other relevant feature.
+
+Implement database-backed shared state and real-time updates.
+
+Use the existing real-time infrastructure if available.
+
+Otherwise, use an appropriate real-time mechanism such as WebSockets or server-sent events, with a reliable fallback to refetching data.
+
+EXAMPLE 1 — INCIDENT STATUS:
+
+An Engineer opens Incident INC-104.
+
+The Engineer changes the status from:
+
+"Investigating"
+
+to:
+
+"Fix Proposed"
+
+Expected result:
+
+- Incident Workspace updates.
+- Engineer Overview updates.
+- Manager Incident Control updates.
+- Manager Investigation & Recovery Reports updates.
+- Admin Platform Overview updates where relevant.
+
+EXAMPLE 2 — INCIDENT ASSIGNMENT:
+
+An Engineering Manager assigns an incident to an Engineer.
+
+Expected result:
+
+- Manager Incident Control updates.
+- Team & Assignment Management updates.
+- Engineer Overview updates.
+- Engineer Incident Workspace displays the assignment.
+- The assigned Engineer receives a notification.
+
+EXAMPLE 3 — DEPLOYMENT:
+
+An Engineer records a new deployment.
+
+Expected result:
+
+- Deployments & Dependencies updates.
+- Incident investigation can reference the deployment.
+- Manager reports show the relevant deployment information.
+- Admin platform statistics update where relevant.
+
+EXAMPLE 4 — ROOT CAUSE:
+
+An Engineer adds a root-cause hypothesis.
+
+Expected result:
+
+- AI Investigation displays it.
+- Manager Investigation & Recovery Reports displays it.
+- Incident details link to the hypothesis.
+- Audit history records the change.
+
+EXAMPLE 5 — RECOVERY:
+
+An Engineer executes recovery verification.
+
+Expected result:
+
+- Infrastructure, Fix & Recovery updates.
+- Manager Recovery Reports updates.
+- Manager Overview updates.
+- Incident status updates according to the actual verification result.
+- Admin Platform Overview reflects the updated incident state.
+
+EXAMPLE 6 — SERVICE HEALTH:
+
+A service changes from Healthy to Degraded.
+
+Expected result:
+
+- Observability updates.
+- Engineer Overview updates.
+- Infrastructure, Fix & Recovery updates.
+- Manager reliability analytics updates.
+- Admin system health reflects the change where appropriate.
+
+TECHNICAL REQUIREMENTS:
+
+- Use persistent database records.
+- Use shared API endpoints.
+- Use real-time subscriptions where supported.
+- Invalidate relevant frontend queries after mutations.
+- Prevent stale dashboard data.
+- Handle concurrent edits.
+- Show loading and update states.
+- Maintain an audit trail.
+- Enforce organization and workspace access controls.
+
+Do not synchronize data only through frontend local state.
+
+Do not maintain unrelated hardcoded arrays for individual dashboards.
+
+==================================================
+9. DEMO DATA
+==================================================
+
+Preload interconnected synthetic demo data for all three portals.
+
+Create at least:
+
+- 3 role-specific demo accounts.
+- 2 organizations.
+- 4 workspaces.
+- 10 services.
+- 20 incidents.
+- 30 deployment records.
+- 50 log records.
+- 20 trace records.
+- 15 root-cause hypotheses.
+- 10 remediation proposals.
+- 20 test execution records.
+- 10 recovery verification records.
+- 15 notifications.
+- 20 audit events.
+- 10 service dependency relationships.
+
+All seeded data must be related.
+
+Do not generate unrelated data for each feature.
+
+For example:
+
+A single incident should appear consistently in:
+- Engineer Incident Workspace.
+- Engineer AI Investigation.
+- Manager Incident Control.
+- Manager Investigation & Recovery Reports.
+- Admin Platform Overview.
+
+Every dashboard must calculate its values from shared records.
+
+Demo data must remain consistent after refreshing the page.
+
+Clearly identify synthetic records as Demo Data.
+
+==================================================
+10. DEMO LOGIN ACCOUNTS
+==================================================
+
+Create these three demo identities:
+
+ADMIN:
+admin@incidentpilot.demo
+
+ENGINEERING MANAGER:
+manager@incidentpilot.demo
+
+ENGINEER:
+engineer@incidentpilot.demo
+
+Use a secure development-only demo authentication setup.
+
+Display a demo login option on each login page.
+
+Do not hardcode production passwords.
+
+Each account must map to the correct role.
+
+Users must not be able to select or modify their role through an untrusted frontend field.
+
+GOOGLE SIGN-IN:
+
+Provide a Continue with Google option for all three portals.
+
+Implement real OAuth authentication when the credentials are configured.
+
+Verify the Google identity on the backend.
+
+Map the verified email to an authorized account.
+
+Do not grant a role merely because a user selected a particular login card.
+
+If Google OAuth is not configured, show a clear message and keep demo login functional.
+
+Never show a fake successful Google authentication.
+
+==================================================
+11. VISUAL DESIGN — MAKE EVERY ROLE DISTINCT
+==================================================
+
+The current website looks too generic.
+
+The dashboards and feature pages use similar visual structures and large plain areas.
+
+Completely improve the visual experience.
+
+Do not use one repeated dashboard design for all roles.
+
+ADMIN COLOR PALETTE:
+
+- Charcoal.
+- Deep Purple.
+- Gold.
+- Burgundy.
+- Graphite.
+
+MANAGER COLOR PALETTE:
+
+- Navy.
+- Emerald.
+- Teal.
+- Amber.
+- Slate Grey.
+
+ENGINEER COLOR PALETTE:
+
+- Midnight Purple.
+- Cyan.
+- Graphite.
+- Neon Green.
+- Steel Grey.
+
+Use all major color families throughout the product:
+
+BLUE:
+Navy, royal blue, sky blue, electric blue, steel blue.
+
+RED:
+Crimson, burgundy, wine, scarlet, coral.
+
+YELLOW/ORANGE:
+Gold, amber, mustard, orange, burnt orange, peach.
+
+GREEN:
+Forest green, emerald, mint, sage, lime, olive.
+
+PURPLE:
+Deep purple, violet, lavender, lilac, indigo, plum.
+
+NEUTRALS:
+Black, charcoal, graphite, slate, silver, warm grey, taupe, bronze, copper, brown.
+
+Do not force every color into every single page.
+
+Use coordinated combinations that make sense for each role and feature.
+
+FEATURE-LEVEL COLOR VARIATION:
+
+Admin:
+- Platform Overview: Purple + Gold.
+- User Management: Burgundy + Charcoal.
+- Organization Management: Violet + Graphite.
+- Integrations: Teal + Steel Grey.
+- Security & Reports: Black + Amber.
+
+Manager:
+- Manager Overview: Navy + Emerald.
+- Incident Control: Crimson + Slate.
+- Team Management: Teal + Gold.
+- Investigation Reports: Indigo + Violet.
+- Analytics: Forest Green + Amber.
+
+Engineer:
+- Engineer Overview: Graphite + Cyan.
+- Incident Workspace: Burgundy + Charcoal.
+- Observability: Navy + Teal.
+- AI Investigation: Violet + Gold.
+- Reproduction Lab: Dark Green + Graphite.
+- Infrastructure, Fix & Recovery: Emerald + Orange.
+
+Maintain a unified brand identity while making individual feature modules visually distinct.
+
+==================================================
+12. BACKGROUND IMAGES AND VISUAL ASSETS
+==================================================
+
+Use relevant, realistic images.
+
+LANDING PAGE:
+
+Use professional software engineering, server infrastructure, and engineering operations imagery.
+
+LOGIN SELECTION:
+
+Use three different images:
+
+1. Admin: Enterprise technology operations centre.
+2. Manager: Engineering team collaborating around monitoring dashboards.
+3. Engineer: Developer workspace with code, terminals, and infrastructure monitoring.
+
+LOGIN PAGES:
+
+Use different background images for all three portals.
+
+DASHBOARDS:
+
+Each dashboard must have its own distinct image or visual background treatment.
+
+FEATURE PAGES:
+
+Use relevant feature-specific visual treatments.
+
+Examples:
+
+- User Management: Enterprise team environment.
+- System Health: Server infrastructure.
+- Incident Control: Operations monitoring centre.
+- Team Management: Engineering collaboration.
+- Observability: Technical monitoring workspace.
+- AI Investigation: Code investigation environment.
+- Reproduction Lab: Testing and debugging environment.
+- Infrastructure: Data centre or cloud infrastructure.
+
+IMPORTANT:
+
+Do not make every feature page a full-screen stock photograph.
+
+Use images in appropriate hero banners, background panels, side sections, and visual cards.
+
+Use dark overlays or gradients to keep text readable.
+
+Do not reuse the same image on all three dashboards.
+
+Do not leave large plain white spaces that make the pages look unfinished.
+
+Use images that support the feature's actual purpose.
+
+==================================================
+13. DASHBOARD DESIGN
+==================================================
+
+Each role-specific dashboard must have a different layout and visual identity.
+
+ADMIN:
+An executive platform command centre.
+
+MANAGER:
+An incident coordination and engineering performance dashboard.
+
+ENGINEER:
+A technical investigation and operational workspace.
+
+Each dashboard should contain:
+
+- Welcome header.
+- Role-specific description.
+- KPI cards.
+- Relevant charts.
+- Recent activity.
+- Important alerts.
+- Pending tasks.
+- Quick actions.
+- Recent records.
+
+Use charts based on shared database data.
+
+Use clear severity indicators.
+
+Use consistent spacing and readable text.
+
+Avoid excessive cards and unnecessary visual clutter.
+
+==================================================
+14. TYPOGRAPHY
+==================================================
+
+Improve the font, size, weight, and text colors throughout the website.
+
+Use professional fonts such as:
+- Inter.
+- Manrope.
+- Plus Jakarta Sans.
+
+Recommended typography:
+
+Main landing page heading: 48–64px.
+
+Dashboard headings: 26–32px.
+
+Feature headings: 22–28px.
+
+Card headings: 15–18px.
+
+Body text: 14–16px.
+
+Supporting labels: 12–14px.
+
+Use strong contrast and readable labels.
+
+Make important KPI numbers prominent.
+
+Do not use tiny text in tables or dashboards.
+
+==================================================
+15. INTERACTIONS AND FUNCTIONALITY
+==================================================
+
+All consolidated feature modules must work.
+
+Implement:
+
+- Search.
+- Filters.
+- Sorting.
+- Pagination.
+- Tabs.
+- Modals.
+- Forms.
+- Detail pages.
+- Status updates.
+- Assignment changes.
+- Approvals.
+- Notifications.
+- Report exports.
+- Charts.
+- Real-time updates.
+- Logout.
+- Role-based routing.
+
+All important mutations must persist in the database.
+
+After a mutation, update every relevant view.
+
+Do not create buttons that do nothing.
+
+Do not use static screenshots in place of working dashboards.
+
+==================================================
+16. FIVE-MINUTE DEMONSTRATION OPTIMIZATION
+==================================================
+
+Design the application so that the entire solution can be explained in approximately five minutes.
+
+The most important workflow must be easy to demonstrate.
+
+Provide a clear Demo Workspace containing an interconnected sample incident.
+
+Use this sample incident:
+
+Incident ID: INC-104
+
+Incident title:
+Payment Service API Timeout
+
+Severity:
+Critical
+
+Initial status:
+Investigating
+
+Affected service:
+Payment Service
+
+Illustrative root-cause hypothesis:
+A database connection pool exhaustion following a recent deployment.
+
+The incident should contain:
+- Related log entries.
+- Relevant traces.
+- Supporting evidence.
+- Contradictory evidence, if applicable.
+- Related deployment.
+- Reproduction scenario.
+- Proposed remediation.
+- Test execution records.
+- Recovery verification records.
+
+Clearly label the example as synthetic demo data.
+
+Suggested five-minute demonstration:
+
+0:00–0:35 — Landing page and problem.
+
+0:35–1:05 — Login selection and three separate portals.
+
+1:05–1:40 — Admin dashboard and platform management.
+
+1:40–2:15 — Manager dashboard, incident assignment, and progress.
+
+2:15–4:30 — Engineer portal:
+- Open INC-104.
+- Inspect logs and traces.
+- View AI Investigation.
+- Open Reproduction Lab.
+- Review the proposed fix.
+- Execute or display seeded test results.
+- View Recovery Verification.
+
+4:30–5:00 — Return to Manager dashboard and show that the changes are synchronized.
+
+The demonstration must show the actual workflow.
+
+Do not require the presenter to open every individual feature.
+
+==================================================
+17. SECURITY AND PERMISSIONS
+==================================================
+
+Implement backend-enforced role-based access control.
+
+ADMIN:
+- Platform administration.
+- User and permission management.
+- Organization and workspace management.
+- Integration configuration.
+- Security and audit access.
+
+ENGINEERING MANAGER:
+- Incident coordination.
+- Team assignments.
+- Investigation oversight.
+- Recovery report access.
+- Reliability analytics.
+
+ENGINEER:
+- Assigned incident investigation.
+- Logs, traces, and metrics.
+- Reproduction.
+- Remediation review.
+- Testing.
+- Infrastructure and deployment visibility.
+
+Additional fine-grained permissions may be assigned to individual engineers.
+
+Do not allow users to bypass permissions by changing URL parameters or frontend state.
+
+Prevent unauthorized cross-organization data access.
+
+==================================================
+18. FINAL TESTING AND ACCEPTANCE CRITERIA
+==================================================
+
+Before declaring the implementation complete, verify the following.
+
+LOGIN ARCHITECTURE:
+- Exactly three login portals.
+- Admin login works.
+- Manager login works.
+- Engineer login works.
+- Each opens the correct dashboard.
+
+FEATURE CONSOLIDATION:
+- Admin has five main features.
+- Manager has five main features.
+- Engineer has six main features.
+- Related functionality is available inside each consolidated module.
+- No essential existing functionality has been lost.
+
+DATA SYNCHRONIZATION:
+- Shared incidents.
+- Shared services.
+- Shared deployments.
+- Shared investigations.
+- Shared test records.
+- Shared recovery records.
+- Changes update all relevant dashboards.
+- Data persists after refresh.
+
+VISUAL DESIGN:
+- Three different role color identities.
+- Feature-level color variation.
+- Different background images.
+- Improved typography.
+- No generic repeated dashboard appearance.
+- Responsive layouts.
+
+FUNCTIONALITY:
+- Search works.
+- Filters work.
+- Forms work.
+- Actions work.
+- Charts use actual application data.
+- Notifications work.
+- Reports export correctly.
+- Unauthorized routes are blocked.
+
+DEMO:
+- INC-104 is fully populated.
+- The same incident appears across all relevant portals.
+- The complete workflow can be demonstrated.
+- Sample data is clearly labelled.
+- No false production or integration claims are made.
+
+QUALITY:
+- Run the application.
+- Test all three accounts.
+- Open every main feature.
+- Inspect browser console errors.
+- Fix broken API calls.
+- Verify backend permissions.
+- Check responsive design.
+- Confirm real-time or reliable synchronized updates.
+
+==================================================
+19. FINAL IMPLEMENTATION INSTRUCTION
+==================================================
+
+Modify the existing IncidentPilot AI project according to this updated specification.
+
+Do not rebuild everything unnecessarily.
+
+First inspect the existing application and identify:
+- Existing pages.
+- Existing sidebars.
+- Existing components.
+- Existing database tables.
+- Existing API routes.
+- Existing authentication.
+- Existing integrations.
+- Existing demo data.
+
+Then consolidate related features while preserving their underlying capabilities.
+
+Remove redundant navigation items.
+
+Implement exactly three login portals.
+
+Make the Admin, Engineering Manager, and Engineer experiences visually distinct.
+
+Use shared database records and synchronized updates across all features.
+
+Improve the background imagery, color combinations, typography, charts, tables, and overall design.
+
+Do not stop after changing the landing page or login selection screen.
+
+Implement and test the actual feature pages.
+
+Do not merely provide a plan or describe the changes.
+
+Make the changes in the existing application, run it, inspect it, and fix errors.
+
+The final application must be professional, functional, data-rich, easy to understand, and suitable for a five-minute hackathon demonstration.
