@@ -296,7 +296,7 @@ export const ProjectDetailPage: React.FC<{
                   <div className="font-medium text-slate-900">{m.name}</div>
                   <div className="text-slate-500 font-mono">{m.email}</div>
                 </div>
-                <span className="font-medium text-slate-700 capitalize">{m.role.replace(/_/g, ' ')}</span>
+                <span className="font-medium text-slate-700 capitalize">{(m.role || '').replace(/_/g, ' ')}</span>
               </div>
             ))}
           </div>
@@ -340,7 +340,7 @@ export const ProjectDetailPage: React.FC<{
           {incidents.map((inc) => (
             <div key={inc.incidentId} className="py-2 flex justify-between">
               <span className="font-medium text-slate-900">{inc.incidentId} — {inc.title}</span>
-              <span className="text-slate-600">{inc.status.replace(/_/g, ' ')}</span>
+              <span className="text-slate-600">{(inc.status || '').replace(/_/g, ' ')}</span>
             </div>
           ))}
         </div>
@@ -511,7 +511,7 @@ export const ServicesPage: React.FC<{
                   <div className="font-semibold text-slate-900">{svc.serviceName}</div>
                   <div className="text-[11px] font-mono text-slate-500">{svc.serviceId}</div>
                 </td>
-                <td className="py-2.5 px-4">{svc.serviceType.replace(/_/g, ' ')}</td>
+                <td className="py-2.5 px-4">{(svc.serviceType || '').replace(/_/g, ' ')}</td>
                 <td className="py-2.5 px-4 capitalize">{svc.environment}</td>
                 <td className="py-2.5 px-4 font-medium">
                   <span
@@ -525,7 +525,7 @@ export const ServicesPage: React.FC<{
                         : 'text-slate-600'
                     }
                   >
-                    {svc.healthStatus.replace(/_/g, ' ')}
+                    {(svc.healthStatus || '').replace(/_/g, ' ')}
                   </span>
                 </td>
                 <td className="py-2.5 px-4 font-mono text-slate-600">{svc.repositoryRef || '—'}</td>
@@ -617,7 +617,7 @@ export const ServiceDetailPage: React.FC<{
         </div>
         <div>
           <div className="text-slate-500">Last Observed</div>
-          <div className="mt-1 font-mono text-slate-900">{data.service.lastObservedAt.slice(0, 19).replace('T', ' ')}</div>
+          <div className="mt-1 font-mono text-slate-900">{(data.service.lastObservedAt || '').slice(0, 19).replace('T', ' ')}</div>
         </div>
       </div>
 
@@ -630,7 +630,7 @@ export const ServiceDetailPage: React.FC<{
             {data.incidents.map((inc) => (
               <div key={inc.incidentId} className="py-2 flex items-center justify-between">
                 <span>
-                  <strong className="font-mono">{inc.incidentId}</strong> — {inc.title} ({inc.status.replace(/_/g, ' ')})
+                  <strong className="font-mono">{inc.incidentId}</strong> — {inc.title} ({(inc.status || '').replace(/_/g, ' ')})
                 </span>
                 <button
                   onClick={() => {
@@ -704,10 +704,10 @@ export const DependencyMapPage: React.FC<{
                 }}
                 className={`text-left border rounded-lg p-3.5 hover:bg-slate-50 transition-colors ${borderClass}`}
               >
-                <div className="text-xs font-mono text-slate-500">{svc.serviceType.replace(/_/g, ' ')}</div>
+                <div className="text-xs font-mono text-slate-500">{(svc.serviceType || '').replace(/_/g, ' ')}</div>
                 <div className="mt-0.5 text-sm font-semibold text-slate-900">{svc.serviceName}</div>
                 <div className="mt-2 text-xs text-slate-600">
-                  Health: <strong className="capitalize">{svc.healthStatus.replace(/_/g, ' ')}</strong> · Active incidents: <strong className="font-mono">{activeCount}</strong>
+                  Health: <strong className="capitalize">{(svc.healthStatus || '').replace(/_/g, ' ')}</strong> · Active incidents: <strong className="font-mono">{activeCount}</strong>
                 </div>
               </button>
             );
@@ -718,7 +718,7 @@ export const DependencyMapPage: React.FC<{
       {/* Directed Dependency Edges */}
       <div className="bg-white border border-slate-200 rounded-lg p-5">
         <h2 className="text-sm font-semibold text-slate-900 mb-3">
-          Configured Request Paths ({dependencies.length})
+          Configured Request Paths ({(dependencies || []).length})
         </h2>
         <div className="divide-y divide-slate-100 text-xs">
           {dependencies.map((dep) => {
@@ -732,7 +732,7 @@ export const DependencyMapPage: React.FC<{
                   <span className="font-semibold text-slate-900">{tgt?.serviceName || dep.targetServiceId}</span>
                 </div>
                 <span className="text-slate-600">
-                  Target health: <strong>{tgt?.healthStatus.replace(/_/g, ' ') || 'unknown'}</strong>
+                  Target health: <strong>{(tgt?.healthStatus || '').replace(/_/g, ' ') || 'unknown'}</strong>
                 </span>
               </div>
             );

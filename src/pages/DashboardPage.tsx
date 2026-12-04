@@ -97,7 +97,7 @@ export const DashboardPage: React.FC<{
         <div>
           <h1 className="text-xl font-bold text-slate-900">Operational Dashboard</h1>
           <p className="text-xs text-slate-600 mt-0.5">
-            Role view: <span className="font-medium text-slate-900">{user?.role.replace(/_/g, ' ')}</span> · Values computed strictly from persisted incident, reproduction, test, and verification records.
+            Role view: <span className="font-medium text-slate-900">{(user?.role || '').replace(/_/g, ' ')}</span> · Values computed strictly from persisted incident, reproduction, test, and verification records.
           </p>
         </div>
 
@@ -351,10 +351,10 @@ export const DashboardPage: React.FC<{
                       )}
                     </td>
                     <td className="py-2.5 px-4 font-medium capitalize">{inc.severity}</td>
-                    <td className="py-2.5 px-4">{inc.status.replace(/_/g, ' ')}</td>
+                    <td className="py-2.5 px-4">{(inc.status || '').replace(/_/g, ' ')}</td>
                     <td className="py-2.5 px-4 capitalize">{inc.environment}</td>
                     <td className="py-2.5 px-4 font-mono text-slate-600">
-                      {inc.detectedAt.slice(0, 16).replace('T', ' ')}
+                      {(inc.detectedAt || '').slice(0, 16).replace('T', ' ')}
                     </td>
                     <td className="py-2.5 px-4 text-right">
                       <button
@@ -387,7 +387,7 @@ export const DashboardPage: React.FC<{
                   <span className="text-slate-600">({act.action})</span> —{' '}
                   <span className="text-slate-700">{act.details}</span>
                 </div>
-                <span className="font-mono text-slate-500">{act.timestamp.slice(0, 19).replace('T', ' ')}</span>
+                <span className="font-mono text-slate-500">{(act.timestamp || '').slice(0, 19).replace('T', ' ')}</span>
               </div>
             ))}
           </div>

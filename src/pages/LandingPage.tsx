@@ -511,7 +511,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     <div className={`absolute inset-0 bg-gradient-to-t ${card.gradient}`} />
                     <div className="absolute bottom-3 left-5 right-5">
                       <div className={`text-[11px] font-mono uppercase tracking-wider ${card.accentText}`}>
-                        {card.role.replace('_', ' ')}
+                        {(card.role || '').replace('_', ' ')}
                       </div>
                       <h3 className="font-display text-lg font-bold text-white">{card.title}</h3>
                     </div>

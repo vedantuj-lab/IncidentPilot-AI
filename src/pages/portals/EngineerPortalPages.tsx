@@ -325,7 +325,7 @@ export const EngineerPortalPages: React.FC<{
         >
           {allIncidents.map((i) => (
             <option key={i.incidentId} value={i.incidentId}>
-              {i.incidentId} — {i.title.slice(0, 44)} ({i.status})
+              {i.incidentId} — {(i.title || '').slice(0, 44)} ({(i.status || '').replace(/_/g, ' ')})
             </option>
           ))}
         </select>

@@ -194,7 +194,7 @@ export const ManagerPortalPages: React.FC<{
     const headers = ['IncidentID', 'Title', 'Severity', 'Status', 'SLAStatus', 'AssignedUser', 'DetectedAt'];
     const rows = allIncidents.map((i) => [
       i.incidentId,
-      `"${i.title.replace(/"/g, '""')}"`,
+      `"${(i.title || '').replace(/"/g, '""')}"`,
       i.severity,
       i.status,
       i.slaStatus || 'within_sla',
@@ -556,7 +556,7 @@ export const ManagerPortalPages: React.FC<{
                           : 'bg-rose-50 text-rose-800 border border-rose-200'
                       }`}
                     >
-                      {rem.approvalStatus.replace(/_/g, ' ')}
+                      {(rem.approvalStatus || '').replace(/_/g, ' ')}
                     </span>
                   </div>
 

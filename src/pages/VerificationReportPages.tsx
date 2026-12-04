@@ -102,7 +102,7 @@ export const RecoveryVerificationPage: React.FC<{
                     : 'text-red-700'
                 }`}
               >
-                {latest.resultStatus.replace(/_/g, ' ').toUpperCase()}
+                {(latest.resultStatus || '').replace(/_/g, ' ').toUpperCase()}
               </span>
             </div>
             <p className="text-sm text-slate-900">{latest.summary}</p>
@@ -213,7 +213,7 @@ export const IncidentReportPage: React.FC<{ incidentId: string }> = ({ incidentI
             Incident Recovery Report — {report.incident.incidentId}
           </h1>
           <p className="text-xs text-slate-600">
-            Generated {report.generatedAt} · Final Status: <strong>{report.finalStatus.replace(/_/g, ' ')}</strong>
+            Generated {report.generatedAt} · Final Status: <strong>{(report.finalStatus || '').replace(/_/g, ' ')}</strong>
           </p>
         </div>
         {can('reports:export') && (
@@ -314,7 +314,7 @@ export const SimilarIncidentsPage: React.FC<{
             <div key={item.incident.incidentId} className="bg-white border border-slate-200 rounded-lg p-4 flex flex-wrap justify-between gap-4 text-xs">
               <div>
                 <div className="font-mono font-semibold text-slate-900">
-                  {item.incident.incidentId} · Match score: {item.similarityScore}% · Status: {item.incident.status.replace(/_/g, ' ')}
+                  {item.incident.incidentId} · Match score: {item.similarityScore}% · Status: {(item.incident.status || '').replace(/_/g, ' ')}
                 </div>
                 <div className="text-sm font-medium text-slate-900 mt-0.5">{item.incident.title}</div>
                 <div className="text-slate-600 mt-1">{item.explanation}</div>

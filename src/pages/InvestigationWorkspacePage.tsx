@@ -173,7 +173,7 @@ export const InvestigationWorkspacePage: React.FC<{
                         : 'text-amber-700'
                     }
                   >
-                    {h.confidenceLevel.replace(/_/g, ' ')}
+                    {(h.confidenceLevel || '').replace(/_/g, ' ')}
                   </span>
                 </div>
               </div>
@@ -232,7 +232,7 @@ export const InvestigationWorkspacePage: React.FC<{
                 <span className="font-mono text-slate-500">[{s.toolUsed}]</span>{' '}
                 <strong className="text-slate-900">{s.action}</strong> — {s.result}
               </div>
-              <span className="font-mono text-slate-500">{s.startedAt.slice(0, 19).replace('T', ' ')}</span>
+              <span className="font-mono text-slate-500">{(s.startedAt || '').slice(0, 19).replace('T', ' ')}</span>
             </div>
           ))}
         </div>

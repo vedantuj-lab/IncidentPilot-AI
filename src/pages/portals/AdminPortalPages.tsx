@@ -643,7 +643,7 @@ export const AdminPortalPages: React.FC<{
                       </td>
                       <td className="px-4 py-3 font-mono text-[11px] text-slate-600">{u.authSource}</td>
                       <td className="px-4 py-3 font-mono text-[11px] text-slate-500">
-                        {u.lastLoginAt ? u.lastLoginAt.slice(0, 16).replace('T', ' ') : 'Never'}
+                        {u.lastLoginAt ? (u.lastLoginAt || '').slice(0, 16).replace('T', ' ') : 'Never'}
                       </td>
                       <td className="px-4 py-3">
                         <span
@@ -1318,7 +1318,7 @@ export const AdminPortalPages: React.FC<{
                   {securityEvents.map((ev) => (
                     <tr key={ev.eventId} className="hover:bg-slate-50">
                       <td className="px-4 py-3 font-mono text-[11px] text-slate-500">
-                        {ev.timestamp.slice(0, 19).replace('T', ' ')}
+                        {(ev.timestamp || '').slice(0, 19).replace('T', ' ')}
                       </td>
                       <td className="px-4 py-3 font-mono text-slate-900">{ev.category}</td>
                       <td className="px-4 py-3">

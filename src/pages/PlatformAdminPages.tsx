@@ -47,7 +47,7 @@ export const NotificationsPage: React.FC = () => {
             <div key={n.notificationId} className="p-4 flex items-center justify-between gap-4 text-xs">
               <div>
                 <div className="font-mono text-[11px] text-slate-500">
-                  {n.type} · {n.createdAt.slice(0, 19).replace('T', ' ')} · {n.readStatus ? 'Read' : 'Unread'}
+                  {n.type} · {(n.createdAt || '').slice(0, 19).replace('T', ' ')} · {n.readStatus ? 'Read' : 'Unread'}
                 </div>
                 <div className={`mt-0.5 ${n.readStatus ? 'text-slate-600' : 'font-semibold text-slate-900'}`}>
                   {n.message}
@@ -278,7 +278,7 @@ export const ProfileTeamPage: React.FC = () => {
                   <div className="font-medium text-slate-900">{m.name}</div>
                   <div className="font-mono text-slate-500">{m.email}</div>
                 </div>
-                <span className="capitalize font-medium text-slate-700">{m.role.replace(/_/g, ' ')}</span>
+                <span className="capitalize font-medium text-slate-700">{(m.role || '').replace(/_/g, ' ')}</span>
               </div>
             ))}
           </div>
@@ -335,7 +335,7 @@ export const AuditHistoryPage: React.FC = () => {
               <tr key={a.auditId}>
                 <td className="py-2 px-4 font-mono text-slate-500 whitespace-nowrap">{a.timestamp}</td>
                 <td className="py-2 px-4 font-medium text-slate-900">
-                  {a.userName} <span className="text-slate-500">({a.userRole.replace(/_/g, ' ')})</span>
+                  {a.userName} <span className="text-slate-500">({(a.userRole || '').replace(/_/g, ' ')})</span>
                 </td>
                 <td className="py-2 px-4 font-mono">{a.action}</td>
                 <td className="py-2 px-4 font-mono">{a.resourceType}:{a.resourceId}</td>

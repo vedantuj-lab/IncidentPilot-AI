@@ -149,7 +149,7 @@ export const PortalSelectionPage: React.FC<{
                     <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between">
                       <div>
                         <span className={`inline-block px-2 py-0.5 text-[11px] font-mono uppercase tracking-wider rounded-xs ${portal.badgeClass}`}>
-                          {portal.role.replace('_', ' ')}
+                          {(portal.role || '').replace('_', ' ')}
                         </span>
                         <h2 className="font-display text-xl font-bold text-white mt-1.5">{portal.title}</h2>
                       </div>
@@ -410,7 +410,7 @@ export const RoleLoginPage: React.FC<{
                   : 'border-white/20 hover:border-white/50 text-white/75'
               }`}
             >
-              {ROLE_PORTAL_THEMES[r].title.replace(' Portal', '')}
+              {(ROLE_PORTAL_THEMES[r]?.title || '').replace(' Portal', '')}
             </button>
           ))}
         </div>
@@ -482,7 +482,7 @@ export const RoleLoginPage: React.FC<{
                 onClick={() => void handleDemoLogin()}
                 className={`flex-1 py-2.5 px-4 rounded text-xs font-semibold transition-all disabled:opacity-50 ${theme.buttonClass}`}
               >
-                {busy ? 'Signing in...' : `Sign In with Demo ${theme.title.replace(' Portal', '')} Account`}
+                {busy ? 'Signing in...' : `Sign In with Demo ${(theme.title || '').replace(' Portal', '')} Account`}
               </button>
               <button
                 type="button"

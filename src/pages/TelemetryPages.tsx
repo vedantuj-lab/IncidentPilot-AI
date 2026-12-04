@@ -144,7 +144,7 @@ export const LogExplorerPage: React.FC<{ incidentId: string }> = ({ incidentId }
         <div className="flex flex-wrap gap-2 text-xs">
           <select value={ingestService} onChange={(e) => setIngestService(e.target.value)} className="border border-slate-200 rounded px-2.5 py-1.5">
             {services.map((s) => (
-              <option key={s.serviceId} value={s.serviceName.toLowerCase().replace(/\s+/g, '-')}>
+              <option key={s.serviceId} value={(s.serviceName || '').toLowerCase().replace(/\s+/g, '-')}>
                 {s.serviceName}
               </option>
             ))}
@@ -261,7 +261,7 @@ export const MetricsExplorerPage: React.FC<{ incidentId: string }> = ({ incident
           </p>
         </div>
         <div className="text-xs text-slate-600">
-          Prometheus status: <strong>{prom?.connectionStatus.replace(/_/g, ' ') || 'not connected'}</strong>
+          Prometheus status: <strong>{(prom?.connectionStatus || '').replace(/_/g, ' ') || 'not connected'}</strong>
         </div>
       </div>
 

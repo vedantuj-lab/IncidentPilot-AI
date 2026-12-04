@@ -284,7 +284,7 @@ export const IncidentsPage: React.FC<{
               <div key={c.incidentId} className="border border-slate-200 rounded p-3 space-y-1">
                 <div className="font-mono font-semibold text-slate-900">{c.incidentId}</div>
                 <div className="font-medium">{c.title}</div>
-                <div className="text-slate-600">Severity: {c.severity} · Status: {c.status.replace(/_/g, ' ')}</div>
+                <div className="text-slate-600">Severity: {c.severity} · Status: {(c.status || '').replace(/_/g, ' ')}</div>
                 <div className="text-slate-600">Environment: {c.environment} · Detected: {c.detectedAt}</div>
               </div>
             ))}
@@ -323,8 +323,8 @@ export const IncidentsPage: React.FC<{
                   <div className="text-[11px] text-slate-500">{inc.source}</div>
                 </td>
                 <td className="py-2.5 px-4 capitalize font-medium">{inc.severity}</td>
-                <td className="py-2.5 px-4">{inc.status.replace(/_/g, ' ')}</td>
-                <td className="py-2.5 px-4 font-mono text-slate-600">{inc.detectedAt.slice(0, 16).replace('T', ' ')}</td>
+                <td className="py-2.5 px-4">{(inc.status || '').replace(/_/g, ' ')}</td>
+                <td className="py-2.5 px-4 font-mono text-slate-600">{(inc.detectedAt || '').slice(0, 16).replace('T', ' ')}</td>
                 <td className="py-2.5 px-4 text-right">
                   <button
                     onClick={() => {
@@ -532,7 +532,7 @@ export const IncidentDetailPage: React.FC<{
               <option value="inconclusive">Inconclusive</option>
             </select>
           ) : (
-            <div className="mt-1 font-semibold">{incident.status.replace(/_/g, ' ')}</div>
+            <div className="mt-1 font-semibold">{(incident.status || '').replace(/_/g, ' ')}</div>
           )}
         </div>
         <div>
@@ -544,7 +544,7 @@ export const IncidentDetailPage: React.FC<{
               className="mt-1 w-full border border-slate-200 rounded px-2 py-1"
             >
               {teamUsers.map((u) => (
-                <option key={u.userId} value={u.userId}>{u.name} ({u.role.replace(/_/g, ' ')})</option>
+                <option key={u.userId} value={u.userId}>{u.name} ({(u.role || '').replace(/_/g, ' ')})</option>
               ))}
             </select>
           ) : (
@@ -587,8 +587,8 @@ export const IncidentDetailPage: React.FC<{
           {comments.map((c) => (
             <div key={c.commentId} className="border border-slate-100 bg-slate-50 rounded p-3 text-xs">
               <div className="flex justify-between text-slate-500 mb-1">
-                <strong className="text-slate-900">{c.authorName} ({c.authorRole.replace(/_/g, ' ')})</strong>
-                <span className="font-mono">{c.createdAt.slice(0, 19).replace('T', ' ')}</span>
+                <strong className="text-slate-900">{c.authorName} ({(c.authorRole || '').replace(/_/g, ' ')})</strong>
+                <span className="font-mono">{(c.createdAt || '').slice(0, 19).replace('T', ' ')}</span>
               </div>
               <p className="text-slate-700">{c.body}</p>
             </div>
