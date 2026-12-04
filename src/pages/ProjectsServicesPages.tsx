@@ -133,7 +133,7 @@ export const ProjectsPage: React.FC<{
               <h3 className="mt-1 text-base font-semibold text-slate-900">{p.projectName}</h3>
               <p className="mt-1.5 text-xs text-slate-600">{p.description || 'No description provided.'}</p>
               <div className="mt-3 text-xs text-slate-500">
-                Environments: {p.environments.join(', ')}
+                Environments: {(p.environments || []).join(', ')}
               </div>
             </div>
 

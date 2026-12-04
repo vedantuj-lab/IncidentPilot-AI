@@ -161,10 +161,10 @@ export const ReproductionWorkspacePage: React.FC<{
               </div>
               <p className="text-slate-700">{s.description}</p>
               <div className="text-slate-600">
-                <strong>Expected Symptoms:</strong> {s.expectedSymptoms.join(' · ')}
+                <strong>Expected Symptoms:</strong> {(s.expectedSymptoms || []).join(' · ')}
               </div>
               <div className="text-slate-600">
-                <strong>Steps:</strong> {s.reproductionSteps.join(' → ')}
+                <strong>Steps:</strong> {(s.reproductionSteps || []).join(' → ')}
               </div>
             </div>
           ))}
@@ -431,10 +431,10 @@ export const RemediationPatchPage: React.FC<{
               </div>
             )}
 
-            {prop.approvalHistory.length > 0 && (
+            {(prop.approvalHistory || []).length > 0 && (
               <div className="text-xs text-slate-600 pt-2 border-t border-slate-100">
                 <strong>Approval History:</strong>{' '}
-                {prop.approvalHistory.map((h) => `${h.actorName} (${h.decision}): "${h.comment}"`).join(' | ')}
+                {(prop.approvalHistory || []).map((h) => `${h.actorName} (${h.decision}): "${h.comment}"`).join(' | ')}
               </div>
             )}
           </div>

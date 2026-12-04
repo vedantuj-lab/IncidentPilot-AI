@@ -375,7 +375,7 @@ export const TraceExplorerPage: React.FC<{ incidentId: string }> = ({ incidentId
             Trace: {selectedSpan.traceId} · Downstream: {selectedSpan.downstreamDependency || 'none'}
           </div>
           <div>
-            <strong>Events:</strong> {selectedSpan.events.join(' | ') || 'None'}
+            <strong>Events:</strong> {(selectedSpan.events || []).join(' | ') || 'None'}
           </div>
         </div>
       )}
@@ -416,7 +416,7 @@ export const DeploymentHistoryPage: React.FC = () => {
             </div>
             <div className="text-slate-800">{d.commitMessage} — by {d.author}</div>
             <div className="font-mono text-[11px] text-slate-600">
-              Changed files: {d.changedFiles.join(', ')}
+              Changed files: {(d.changedFiles || []).join(', ')}
             </div>
             {d.correlationNote && (
               <div className="mt-1 p-2 bg-slate-50 border border-slate-200 rounded text-slate-700">

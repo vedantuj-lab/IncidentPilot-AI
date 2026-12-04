@@ -163,10 +163,10 @@ export const IntegrationsPage: React.FC = () => {
             </div>
 
             <div className="text-slate-500">
-              <strong>Capabilities:</strong> {intg.capabilities.join(' · ')}
+              <strong>Capabilities:</strong> {(intg.capabilities || []).join(' · ')}
             </div>
             <div className="text-slate-500">
-              <strong>Required permissions:</strong> {intg.requiredPermissions.join(', ')}
+              <strong>Required permissions:</strong> {(intg.requiredPermissions || []).join(', ')}
             </div>
             {intg.lastError && (
               <div className="p-2 bg-slate-50 border border-slate-200 rounded text-slate-700 font-mono text-[11px]">
@@ -514,7 +514,7 @@ export const SettingsAdminPage: React.FC = () => {
             </div>
             <div className="text-slate-600">
               Auto-deploy to production: <strong>Disabled (Hard Policy)</strong> · Allowed commands:{' '}
-              <span className="font-mono">{policy.allowedCommands.join(', ')}</span>
+              <span className="font-mono">{(policy?.allowedCommands || []).join(', ')}</span>
             </div>
             {can('platform:admin') && (
               <button type="submit" className="px-4 py-1.5 bg-slate-900 text-white rounded font-medium">
