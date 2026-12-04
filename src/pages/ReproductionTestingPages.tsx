@@ -198,7 +198,7 @@ export const ReproductionWorkspacePage: React.FC<{
                 </span>
               </div>
               <div className="text-slate-500 font-mono">
-                Limits: timeout={run.configuration.timeoutMs}ms · mem={run.configuration.memoryLimitMb}MB · cpu={run.configuration.cpuLimit} · net={run.configuration.networkPolicy}
+                Limits: timeout={run.configuration?.timeoutMs ?? 2500}ms · mem={run.configuration?.memoryLimitMb ?? 512}MB · cpu={run.configuration?.cpuLimit ?? '1.0'} · net={run.configuration?.networkPolicy ?? 'isolated'}
               </div>
               <pre className="bg-slate-900 text-slate-100 p-3 rounded font-mono text-[11px] overflow-x-auto whitespace-pre-wrap">
                 {run.outputLog}

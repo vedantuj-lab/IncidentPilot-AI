@@ -186,7 +186,7 @@ class PersistenceStore {
           if (!parsed.rolePermissions || !(parsed.rolePermissions as Record<string, unknown>).engineer) {
             parsed.rolePermissions = cloneDefaultPermissions();
           }
-          return parsed;
+          return this.ensureCollections(parsed);
         }
       }
     } catch (err) {
@@ -194,7 +194,41 @@ class PersistenceStore {
     }
     const initial = createInitialDb();
     this.persist(initial);
-    return initial;
+    return this.ensureCollections(initial);
+  }
+
+  private ensureCollections(db: PersistedDatabase): PersistedDatabase {
+    const fresh = buildSampleSeedState();
+    db.users = db.users || SAMPLE_USERS.map(({ samplePassLabel: _ignored, ...u }) => u);
+    db.organizations = db.organizations || fresh.organizations;
+    db.projects = db.projects || fresh.projects;
+    db.members = db.members || fresh.members;
+    db.invitations = db.invitations || [];
+    db.services = db.services || fresh.services;
+    db.dependencies = db.dependencies || [];
+    db.incidents = db.incidents || fresh.incidents;
+    db.logs = db.logs || fresh.logs;
+    db.metrics = db.metrics || fresh.metrics;
+    db.traces = db.traces || fresh.traces;
+    db.deployments = db.deployments || fresh.deployments;
+    db.hypotheses = db.hypotheses || fresh.hypotheses;
+    db.investigationSteps = db.investigationSteps || fresh.investigationSteps;
+    db.investigationRuns = db.investigationRuns || fresh.investigationRuns;
+    db.reproductionRuns = db.reproductionRuns || fresh.reproductionRuns;
+    db.remediations = db.remediations || fresh.remediations;
+    db.testRuns = db.testRuns || fresh.testRuns;
+    db.verifications = db.verifications || fresh.verifications;
+    db.comments = db.comments || fresh.comments;
+    db.notifications = db.notifications || fresh.notifications;
+    db.auditLogs = db.auditLogs || [];
+    db.integrations = db.integrations || fresh.integrations;
+    db.containers = db.containers || fresh.containers;
+    db.securityEvents = db.securityEvents || [];
+    db.safetyPolicy = db.safetyPolicy || fresh.safetyPolicy;
+    db.aiConfiguration = db.aiConfiguration || fresh.aiConfiguration;
+    db.rolePermissions = db.rolePermissions || cloneDefaultPermissions();
+    db.passwordResetTokens = db.passwordResetTokens || [];
+    return db;
   }
 
   private persist(target: PersistedDatabase = this.db) {
