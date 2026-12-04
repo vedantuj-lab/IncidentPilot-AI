@@ -27,7 +27,13 @@ export async function apiRequest<T>(
   options: RequestInit = {}
 ): Promise<T> {
   const headers = new Headers(options.headers || {});
-  if (!headers.has('Content-Type') && options.body && typeof options.body === 'string') {
+  let body = options.body;
+  if (body && typeof body === 'object' && !(body instanceof FormData) && !(body instanceof Blob)) {
+    body = JSON.stringify(body);
+    if (!headers.has('Content-Type')) {
+      headers.set('Content-Type', 'application/json');
+    }
+  } else if (!headers.has('Content-Type') && body && typeof body === 'string') {
     headers.set('Content-Type', 'application/json');
   }
   if (activeBearerToken && !headers.has('Authorization')) {
@@ -37,6 +43,7 @@ export async function apiRequest<T>(
   const response = await fetch(path, {
     ...options,
     headers,
+    body,
   });
 
   const contentType = response.headers.get('content-type') || '';
